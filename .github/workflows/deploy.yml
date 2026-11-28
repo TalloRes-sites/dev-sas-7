@@ -1,0 +1,119 @@
+# Builds the static site and deploys it to this restaurant's Cloudflare Workers.
+#
+# Branches:
+#   main     preview and testing  -> Worker "<CF_WORKER_NAME>-preview"
+#   master   production           -> Worker "<CF_WORKER_NAME>"
+#
+# Triggers:
+#   push to main/master    TalloRes commits new data/content/assets to site/, or a merged code change.
+#                          Deploys only the pushed branch.
+#   repository_dispatch    TalloRes signals a data change (hours, closures, ...) without a commit:
+#                          POST /repos/{owner}/{repo}/dispatches {"event_type":"tallores-data-changed"}
+#   schedule (nightly)     past closures drop off the page and the JSON-LD
+#                          These two always run on the default branch, so they rebuild both main and
+#                          master (master only when it exists).
+#   workflow_dispatch      manual; deploys the branch it is run from (main or master only).
+#
+# Repo/org settings (see docs/new-site.md):
+#   secrets.CLOUDFLARE_API_TOKEN, secrets.CLOUDFLARE_ACCOUNT_ID
+#   vars.CF_WORKER_NAME    one Worker per restaurant (production name; preview adds "-preview").
+#                          Empty = build only (as in the template repo itself).
+name: Deploy
+
+on:
+  push:
+    branches: [main, master]
+  repository_dispatch:
+    types: [tallores-data-changed]
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  targets:
+    runs-on: ubuntu-latest
+    outputs:
+      branches: ${{ steps.pick.outputs.branches }}
+    steps:
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref_name }}
+        run: |
+          case "$EVENT" in
+            push|workflow_dispatch)
+              echo "branches=[\"$REF\"]" >> "$GITHUB_OUTPUT" ;;
+            *)
+              if gh api "repos/$GITHUB_REPOSITORY/branches/master" --silent 2>/dev/null; then
+                echo 'branches=["main","master"]' >> "$GITHUB_OUTPUT"
+              else
+                echo 'branches=["main"]' >> "$GITHUB_OUTPUT"
+              fi ;;
+          esac
+
+  deploy:
+    needs: targets
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: ${{ fromJSON(needs.targets.outputs.branches) }}
+    concurrency:
+      group: deploy-${{ matrix.branch }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type check and unit tests
+        run: npm run check
+      - name: Build
+        run: npm run build
+      # Not strict: a TalloRes data push must never be blocked by a missing translation.
+      # Gaps fall back to the main language and are listed in the job summary.
+      - name: Verify output
+        run: |
+          set +e
+          npm run verify > verify.log 2>&1
+          status=$?
+          cat verify.log
+          {
+            echo '### Site verification (${{ matrix.branch }})'
+            echo '```'
+            cat verify.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+      - name: Worker name
+        id: worker
+        env:
+          BASE: ${{ vars.CF_WORKER_NAME }}
+          BRANCH: ${{ matrix.branch }}
+        run: |
+          case "$BRANCH" in
+            master) name="$BASE" ;;
+            main)   name="$BASE-preview" ;;
+            *)      name="" ;;
+          esac
+          [ -n "$BASE" ] || name=""
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - name: Deploy to Cloudflare
+        if: steps.worker.outputs.name != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --name ${{ steps.worker.outputs.name }}
+      - name: Not deployed
+        if: steps.worker.outputs.name == ''
+        run: echo "::notice::Built and verified ${{ matrix.branch }}, not deployed (CF_WORKER_NAME unset, or branch is not main/master)."
