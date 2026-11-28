@@ -1,42 +1,28 @@
 {
-  "name": "Brasserie Lindeboom",
-  "cuisine": "Brasserie",
+  "name": "Sas 7",
   "address": {
-    "street": "Ijzerenleen 21",
-    "postalCode": "2800",
-    "city": "Mechelen",
+    "street": "Retieseweg 180",
+    "postalCode": "2440",
+    "city": "Geel",
     "country": "BE"
   },
-  "geo": {
-    "lat": 51.0259,
-    "lng": 4.4776
-  },
-  "phone": "015 00 00 00",
-  "email": "hallo@brasserielindeboom.be",
+  "phone": "3214585718",
+  "email": "sas7@outlook.be",
   "hours": [
-    {
-      "day": 1,
-      "ranges": [
-        [
-          "12:00",
-          "14:00"
-        ],
-        [
-          "18:00",
-          "22:00"
-        ]
-      ]
-    },
     {
       "day": 2,
       "ranges": [
         [
-          "12:00",
-          "14:00"
+          "10:00",
+          "11:15"
         ],
         [
-          "18:00",
-          "22:00"
+          "11:30",
+          "15:45"
+        ],
+        [
+          "16:00",
+          "19:30"
         ]
       ]
     },
@@ -44,12 +30,16 @@
       "day": 3,
       "ranges": [
         [
-          "12:00",
-          "14:00"
+          "10:00",
+          "11:15"
         ],
         [
-          "18:00",
-          "22:00"
+          "11:30",
+          "15:45"
+        ],
+        [
+          "16:00",
+          "19:30"
         ]
       ]
     },
@@ -57,12 +47,16 @@
       "day": 4,
       "ranges": [
         [
-          "12:00",
-          "14:00"
+          "10:00",
+          "11:15"
         ],
         [
-          "18:00",
-          "22:00"
+          "11:30",
+          "15:45"
+        ],
+        [
+          "16:00",
+          "19:30"
         ]
       ]
     },
@@ -70,8 +64,16 @@
       "day": 5,
       "ranges": [
         [
-          "18:00",
-          "22:30"
+          "10:00",
+          "11:15"
+        ],
+        [
+          "11:30",
+          "15:45"
+        ],
+        [
+          "16:00",
+          "19:30"
         ]
       ]
     },
@@ -79,29 +81,29 @@
       "day": 6,
       "ranges": [
         [
-          "12:00",
-          "15:00"
+          "10:00",
+          "11:15"
+        ],
+        [
+          "11:30",
+          "15:45"
+        ],
+        [
+          "16:00",
+          "19:30"
         ]
       ]
     }
   ],
-  "closures": [
-    {
-      "date": "2026-12-24"
-    },
-    {
-      "date": "2026-12-25"
-    }
-  ],
+  "closures": [],
   "company": {
-    "name": "Brasserie Lindeboom BV",
-    "enterpriseNumber": "BE 0123.456.789"
+    "name": "FVDL Consulting",
+    "enterpriseNumber": "BE0678867960-TST"
   },
-  "widgetFormId": "mjrbnz296awyjw",
+  "widgetFormId": "mph5cris9q7tx",
   "vouchers": {
-    "enabled": true,
-    "url": "https://vouchers.tallores.com/lindeboom"
+    "enabled": false
   },
-  "maxOnlinePartySize": 10,
-  "siteUrl": "https://lindeboom.tallores.site"
+  "maxOnlinePartySize": 8,
+  "siteUrl": "https://dev-sas-7.tallores.site"
 }
