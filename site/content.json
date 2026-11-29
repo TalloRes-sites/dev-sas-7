@@ -7,9 +7,11 @@
   ],
   "fields": {
     "overline": {
-      "nl": "Geel"
+      "nl": "Brasserie"
     },
-    "tagline": {},
+    "tagline": {
+      "nl": "All you need is love & good food"
+    },
     "aboutLabel": {
       "nl": "Over ons",
       "fr": "À propos",
@@ -69,7 +71,10 @@
       "en": "Call or follow"
     }
   },
-  "edited": [],
+  "edited": [
+    "overline",
+    "tagline"
+  ],
   "gallery": [],
   "galleryOn": false,
   "vouchersOn": true,
@@ -80,5 +85,11 @@
       "nl": "Sas 7 · Geel"
     },
     "description": {}
+  },
+  "heroPhoto": {
+    "url": "https://easyresdevwebsites.blob.core.windows.net/mph5cris9q7tx/734dc968af24a8b6.webp",
+    "alt": {
+      "nl": "Sas7 Vanuit de lucht"
+    }
   }
 }
