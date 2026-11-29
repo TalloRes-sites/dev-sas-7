@@ -1,6 +1,6 @@
 {
-  "template": "cafe",
-  "palette": "Melk",
+  "template": "minimal",
+  "palette": "Wit",
   "languages": [
     "nl",
     "en"
@@ -26,24 +26,24 @@
       "en": "Food and drinks"
     },
     "menuTitle": {
-      "nl": "Wat we schenken en bakken",
-      "fr": "Ce que nous servons",
-      "en": "What we pour and bake"
+      "nl": "Menu",
+      "fr": "Menu",
+      "en": "Menu"
     },
     "reserveTitle": {
-      "nl": "Kom brunchen",
-      "fr": "Venez bruncher",
-      "en": "Come for brunch"
+      "nl": "Reserveren",
+      "fr": "Réserver",
+      "en": "Book"
     },
     "reserveIntro": {
-      "nl": "Reserveer je plek. Voor gewoon een koffie hoef je niet te reserveren.",
-      "fr": "Réservez votre place. Pour un simple café, pas besoin de réserver.",
-      "en": "Book your spot. For just a coffee, no need to book."
+      "nl": "Kies je dag en uur, je krijgt meteen een bevestiging.",
+      "fr": "Choisissez le jour et l'heure, vous recevez tout de suite une confirmation.",
+      "en": "Pick a day and time, you get a confirmation straight away."
     },
     "vouchersTitle": {
-      "nl": "Trakteer iemand.",
-      "fr": "Faites plaisir.",
-      "en": "Treat someone."
+      "nl": "Schenk een avond aan tafel.",
+      "fr": "Offrez une soirée à table.",
+      "en": "Give an evening at our table."
     },
     "vouchersText": {
       "nl": "Cadeaubonnen, meteen in de mailbox.",
@@ -61,9 +61,9 @@
       "en": "Opening hours"
     },
     "locationTitle": {
-      "nl": "Langskomen",
-      "fr": "Passez nous voir",
-      "en": "Visit us"
+      "nl": "Adres",
+      "fr": "Adresse",
+      "en": "Address"
     },
     "contactTitle": {
       "nl": "Contact",
@@ -75,6 +75,12 @@
     "overline",
     "tagline"
   ],
+  "heroPhoto": {
+    "url": "assets/734dc968af24a8b6.webp",
+    "alt": {
+      "nl": "Sas7 Vanuit de lucht"
+    }
+  },
   "gallery": [],
   "galleryOn": false,
   "vouchersOn": true,
@@ -85,11 +91,5 @@
       "nl": "Sas 7 · Geel"
     },
     "description": {}
-  },
-  "heroPhoto": {
-    "url": "https://easyresdevwebsites.blob.core.windows.net/mph5cris9q7tx/734dc968af24a8b6.webp",
-    "alt": {
-      "nl": "Sas7 Vanuit de lucht"
-    }
   }
 }
