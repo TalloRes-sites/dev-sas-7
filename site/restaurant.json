@@ -55,7 +55,14 @@
       ]
     }
   ],
-  "closures": [],
+  "closures": [
+    {
+      "date": "2026-12-05"
+    },
+    {
+      "date": "2026-12-06"
+    }
+  ],
   "company": {
     "name": "FVDL Consulting",
     "enterpriseNumber": "BE0678867960-TST"
