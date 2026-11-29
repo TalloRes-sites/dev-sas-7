@@ -2,7 +2,8 @@
   "template": "klassiek",
   "palette": "Bistrogroen",
   "languages": [
-    "nl"
+    "nl",
+    "en"
   ],
   "fields": {
     "overline": {
@@ -70,7 +71,7 @@
   },
   "edited": [],
   "gallery": [],
-  "galleryOn": true,
+  "galleryOn": false,
   "vouchersOn": true,
   "menus": [],
   "socials": {},
