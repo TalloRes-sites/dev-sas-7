@@ -90,10 +90,21 @@
       "url": "assets/a452e2681fb22823.pdf",
       "uploadedAt": "2026-11-30",
       "name": {
-        "nl": "sas7-menu"
+        "nl": "sas7-wintermenu-drank"
       },
       "description": {
-        "nl": "Wintermenu Sas7"
+        "nl": "Drank"
+      }
+    },
+    {
+      "id": "1796051841294",
+      "url": "assets/88c3d2bee22de0c9.pdf",
+      "uploadedAt": "2026-11-30",
+      "name": {
+        "nl": "sas7-wintermenu-eten"
+      },
+      "description": {
+        "nl": "Eten"
       }
     }
   ],
