@@ -59,7 +59,7 @@ Exactly what the CMS stores (`defaultContent()` in `src/lib/content.ts` creates 
   build time (WebP, 480/960/1600 px srcset), and all files are also published unchanged under
   `/assets/` (menu PDFs, `og:image`).
 - **Absolute URLs** (`https://…`) are used as-is, without optimization. Prefer committing the file:
-  menu PDFs are only shown inline (on desktop) when they are in `site/assets`. External ones, and
+  menu PDFs are only shown inline (on desktop, instead of the link) when they are in `site/assets`. External ones, and
   all menus on phones and tablets, are only linked.
 - Upload originals of at least 1600 px wide for hero photos. Keep file names stable: translations of
   alt texts are keyed by the `url` value.

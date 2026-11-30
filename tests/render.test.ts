@@ -99,6 +99,10 @@ describe.each(TEMPLATE_ORDER)('template %s', (id) => {
     for (const m of c.menus) expect(html).toContain(`href="${m.url}"`);
     expect(count(html, /<iframe[^>]+data-pdf=/g)).toBe(1);
     expect(html).toMatch(/data-pdf="\/assets\/a-la-carte\.pdf#toolbar=0&(amp;|#38;)?navpanes=0&(amp;|#38;)?view=FitH"/);
+    // Only the embedded menu's link is hidden by the page script.
+    expect(count(html, /<a [^>]*data-pdf-link/g)).toBe(1);
+    expect(html).toMatch(/<a href="\/assets\/a-la-carte\.pdf" data-pdf-link/);
+    expect(count(html, /<div data-menu-links/g)).toBe(1);
     expect(html).toMatch(/<div class="pdfs" data-pdfs[^>]* hidden/);
     expect(html).not.toMatch(/<iframe[^>]+\ssrc="[^"]*\.pdf/);
   });

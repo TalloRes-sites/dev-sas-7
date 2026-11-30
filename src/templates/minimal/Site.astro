@@ -81,15 +81,15 @@ const offs = ['0px', '80px', '24px'];
       <section id="menu" style={`border-top:1px solid ${c.line}`}>
         <div style="max-width:1040px;margin:0 auto;padding:clamp(72px,10cqi,120px) 28px;display:flex;flex-wrap:wrap;gap:48px">
           <h2 class="mn-h2" style="flex:1 1 260px">{t('menuTitle')}</h2>
-          <div style="flex:2 1 420px;display:flex;flex-direction:column">
+          <div data-menu-links style="flex:2 1 420px;display:flex;flex-direction:column">
             {x.menus.map((m) => (
-              <a href={m.url} style={`display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid ${c.line};color:${c.text};text-decoration:none`}>
+              <a href={m.url} data-pdf-link={m.embed ? '' : undefined} style={`display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid ${c.line};color:${c.text};text-decoration:none`}>
                 <span style="display:flex;flex-direction:column"><span style="font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.2">{m.name}</span><span style={`font-size:13px;color:${c.muted}`}>{m.note}</span></span>
                 <span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap">{L.pdf} →</span>
               </a>
             ))}
           </div>
-          <MenuPdfs x={x} headingStyle="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:32px" frameStyle={`border:1px solid ${c.line};background:${c.card}`} />
+          <MenuPdfs x={x} noteStyle={`font-size:13px;color:${c.muted}`} headingStyle="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:32px" frameStyle={`border:1px solid ${c.line};background:${c.card}`} />
         </div>
       </section>
     )}

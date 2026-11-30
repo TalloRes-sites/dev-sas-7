@@ -66,13 +66,17 @@ for (const supported of [true, false]) {
       await expect(frame).toBeVisible();
       await expect(frame).toHaveAttribute('src', (await frame.getAttribute('data-pdf'))!);
       await expect.poll(() => requests).toBeGreaterThan(0);
+      // The inline PDF replaces its link; external PDFs keep theirs.
+      for (const link of await page.locator('[data-pdf-link]').all()) await expect(link).toBeHidden();
+      const external = await page.locator('[data-menu-links] a:not([data-pdf-link])').count();
+      await expect(page.locator('[data-menu-links]')).toBeVisible({ visible: external > 0 });
     } else {
       await expect(box).toBeHidden();
       await page.locator('#menu').scrollIntoViewIfNeeded();
       expect(await frame.getAttribute('src')).toBeNull();
       expect(requests).toBe(0);
+      for (const link of await page.locator('[data-menu-links] a').all()) await expect(link).toBeVisible();
     }
-    await expect(page.locator('#menu a[href$=".pdf"]').first()).toBeVisible();
   });
 }
 

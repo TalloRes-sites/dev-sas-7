@@ -66,14 +66,14 @@ const rot = ['-1.5deg', '1deg', '-0.5deg', '1.5deg'];
     {x.menus.length > 0 && (
       <section id="menu" style="max-width:1220px;margin:0 auto;padding:clamp(64px,9cqi,104px) 20px;display:flex;flex-direction:column;gap:32px">
         <h2 class="b-anton b-h2">{t('menuTitle')}</h2>
-        <div style="display:flex;flex-wrap:wrap;gap:20px">
+        <div data-menu-links style="display:flex;flex-wrap:wrap;gap:20px">
           {x.menus.map((m, i) => (
-            <a href={m.url} style={`flex:1 1 260px;border:3px solid ${ink};border-radius:20px;background:${i % 2 ? c.surface : c.card};color:${ink};box-shadow:5px 5px 0 ${ink};padding:26px;display:flex;flex-direction:column;gap:10px;text-decoration:none;min-height:180px`}>
+            <a href={m.url} data-pdf-link={m.embed ? '' : undefined} style={`flex:1 1 260px;border:3px solid ${ink};border-radius:20px;background:${i % 2 ? c.surface : c.card};color:${ink};box-shadow:5px 5px 0 ${ink};padding:26px;display:flex;flex-direction:column;gap:10px;text-decoration:none;min-height:180px`}>
               <span class="b-anton" style="font-size:40px;line-height:1;overflow-wrap:break-word">{m.name}</span><span style="font-size:15px;font-weight:500">{m.note}</span><span style="margin-top:auto;font-weight:700">{L.pdf} ↗</span>
             </a>
           ))}
         </div>
-        <MenuPdfs x={x} headingClass="b-anton" headingStyle="font-size:40px;line-height:1" frameStyle={`border:3px solid ${ink};border-radius:20px;background:${c.card}`} />
+        <MenuPdfs x={x} noteStyle={`font-size:15px;font-weight:500`} headingClass="b-anton" headingStyle="font-size:40px;line-height:1" frameStyle={`border:3px solid ${ink};border-radius:20px;background:${c.card}`} />
       </section>
     )}
 

@@ -14,7 +14,7 @@ details.lang>summary{list-style:none;cursor:pointer;display:flex;align-items:cen
 .wframe iframe{display:block;width:100%;border:0;min-height:600px}
 .mapbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
 .mapbox iframe{width:100%;height:100%;min-height:260px;border:0}
-.pdfs{width:100%;display:flex;flex-direction:column;gap:40px}.pdfs[hidden]{display:none}
+.pdfs{width:100%;display:flex;flex-direction:column;gap:40px}.pdfs[hidden]{display:none}[data-menu-links][hidden],[data-pdf-link][hidden]{display:none!important}
 .pdf{display:flex;flex-direction:column;gap:16px;width:100%;max-width:900px;margin:0 auto}
 .pdf iframe{display:block;width:100%;aspect-ratio:210/297}
 [data-day].is-today{font-weight:700}
@@ -23,7 +23,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}`;
 
 /**
  * Page script: today's hours, click-to-load map, inline menu PDFs, widget resize, mobile booking overlay. No cookies, no trackers.
- * Menu PDFs stay link-only on touch devices: iOS reports a PDF viewer but only shows the first page in an iframe.
+ * An inline menu PDF replaces its link. Menu PDFs stay link-only on touch devices: iOS reports a PDF viewer but only shows the first page in an iframe.
  */
 export const SITE_SCRIPT = `(function(){var d=document,t=d.getElementById('tr-hours');
 if(t){var H=JSON.parse(t.dataset.hours),C=JSON.parse(t.dataset.closures),L=JSON.parse(t.dataset.labels),n=new Date(),day=(n.getDay()+6)%7,
@@ -33,7 +33,9 @@ d.querySelectorAll('[data-today-until]').forEach(function(e){e.textContent=r.len
 d.querySelectorAll('[data-today-wrap]').forEach(function(e){e.hidden=false});
 d.querySelectorAll('[data-day="'+day+'"]').forEach(function(e){e.classList.add('is-today')});}
 d.querySelectorAll('[data-map]').forEach(function(b){b.addEventListener('click',function(){var f=d.createElement('iframe');f.src=b.dataset.map;f.title=b.dataset.title;var box=b.closest('.mapbox');box.innerHTML='';box.style.padding='0';box.appendChild(f)})});
-if(navigator.pdfViewerEnabled&&!matchMedia('(pointer:coarse)').matches)d.querySelectorAll('[data-pdfs]').forEach(function(b){b.hidden=false;b.querySelectorAll('iframe[data-pdf]').forEach(function(f){f.src=f.dataset.pdf})});
+if(navigator.pdfViewerEnabled&&!matchMedia('(pointer:coarse)').matches)d.querySelectorAll('[data-pdfs]').forEach(function(b){b.hidden=false;b.querySelectorAll('iframe[data-pdf]').forEach(function(f){f.src=f.dataset.pdf});
+d.querySelectorAll('[data-pdf-link]').forEach(function(a){a.hidden=true});
+d.querySelectorAll('[data-menu-links]').forEach(function(l){l.hidden=!l.querySelector('a:not([hidden])')})});
 addEventListener('message',function(e){var m=e.data;if(m&&m.type==='tallores:resize'&&m.height>0){d.querySelectorAll('iframe[data-widget]').forEach(function(f){if(e.origin!==new URL(f.src).origin)return;f.style.height=m.height+'px';f.style.minHeight='0'})}});
 var dl=d.getElementById('tr-book');if(dl&&dl.showModal){d.querySelectorAll('[data-open-book]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var f=dl.querySelector('iframe');if(!f.src)f.src=f.dataset.src;dl.showModal()})});
 dl.querySelector('[data-close-book]').addEventListener('click',function(){dl.close()})}})();`;
