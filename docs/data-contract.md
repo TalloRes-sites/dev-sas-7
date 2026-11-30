@@ -26,7 +26,7 @@ practical rules.
   "phone": "015 00 00 00",
   "email": "hallo@brasserielindeboom.be",
   "hours": [ { "day": 1, "ranges": [["12:00", "14:00"], ["18:00", "22:00"]] } ],  // day 0 = Monday
-  "closures": [ { "date": "2026-12-24" } ],     // past dates are ignored; deploy runs nightly
+  "closures": [ { "date": "2026-12-24" } ],     // past dates are ignored at build time
   "company": { "name": "Brasserie Lindeboom BV", "enterpriseNumber": "BE 0123.456.789" },
   "widgetFormId": "mjrbnz296awyjw",             // https://widget.tallores.com/form/<id>
   "vouchers": { "enabled": true, "url": "https://vouchers.tallores.com/lindeboom" },
@@ -71,7 +71,7 @@ POST https://api.github.com/repos/{owner}/{repo}/dispatches
 { "event_type": "tallores-data-changed" }
 ```
 
-The site also rebuilds every night, so past closures drop off.
+There is no scheduled rebuild: past closures drop off the page and the JSON-LD at the next deploy.
 
 ## What TalloRes must not do
 

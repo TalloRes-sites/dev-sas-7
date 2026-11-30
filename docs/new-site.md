@@ -23,10 +23,9 @@ This repository is the **template**. Every restaurant gets its own repository, c
 3. **Commit the data**: `site/restaurant.json`, `site/content.json` and `site/assets/**`. This
    replaces the demo restaurant. Delete the demo `site/translations.json` in the same commit; it
    belongs to the demo restaurant. See [data-contract.md](data-contract.md).
-4. The push runs **Deploy**: checks, build, verify, `wrangler deploy`. Two branches, two Workers:
-   `main` (preview and testing) deploys to `<CF_WORKER_NAME>-preview`, `master` (production) to
-   `<CF_WORKER_NAME>`. Create `master` from `main` to go live. The sites are then on
-   `https://<CF_WORKER_NAME>[-preview].<account-subdomain>.workers.dev`.
+4. The push runs **Deploy**: checks, build, verify, `wrangler deploy`. Every push to
+   `main` updates the Worker `<CF_WORKER_NAME>`. The site is then on
+   `https://<CF_WORKER_NAME>.<account-subdomain>.workers.dev`.
 5. **Domain**: in Cloudflare, go to **Workers → the Worker → Settings → Domains & Routes** and add
    the subdomain (e.g. `lindeboom.tallores.site`) or the restaurant's own domain as a Custom
    Domain. Cloudflare issues SSL. Set `siteUrl` in `restaurant.json` to the final URL.
@@ -40,8 +39,6 @@ This repository is the **template**. Every restaurant gets its own repository, c
   `tallores-data-changed` dispatch (see the data contract).
 - Custom work goes through pull requests. CI runs the full suite, including all templates and the
   Playwright smoke tests.
-- GitHub pauses scheduled workflows in repos without activity for 60 days. Regular TalloRes
-  commits prevent that; otherwise re-enable the nightly run in the Actions tab.
 
 ## Engine updates
 

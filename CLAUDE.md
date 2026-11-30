@@ -80,9 +80,8 @@ changing templates. The project-specific section is still to be filled in.
 ## CI/CD
 
 - `ci.yml` (PRs): check → build → `verify --strict` → `templates:check` → e2e.
-- Branches: `main` = preview and testing, `master` = production.
-- `deploy.yml` (push to main/master, `repository_dispatch: tallores-data-changed`, nightly, manual):
+- One branch, one Worker: `main` is production.
+- `deploy.yml` (push to main, `repository_dispatch: tallores-data-changed`, manual):
   check → build → verify (non-strict, so a data push is never blocked by a missing translation) →
-  `wrangler deploy`. `master` deploys to `$CF_WORKER_NAME`, `main` to `$CF_WORKER_NAME-preview`.
-  Push and manual runs deploy that branch; dispatch and nightly rebuild both (master if it exists).
+  `wrangler deploy` to `$CF_WORKER_NAME`. Every trigger builds and deploys `main`.
   Deploy is skipped when the repo variable `CF_WORKER_NAME` is unset, as in this template repo.

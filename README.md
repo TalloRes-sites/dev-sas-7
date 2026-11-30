@@ -13,7 +13,7 @@ and is published automatically: you don't need to write code to keep it up to da
 
 You manage your website in the **TalloRes app**. When you publish there, TalloRes saves your data
 in the `site/` folder of this repository, and the site is rebuilt and put online within a few
-minutes. The site also rebuilds every night, so past closing days disappear on their own.
+minutes. Past closing days disappear the next time the site is rebuilt.
 
 | What you want to change | Where |
 |---|---|
