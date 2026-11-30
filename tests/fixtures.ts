@@ -20,6 +20,7 @@ export const DEMO_RESTAURANT: RestaurantData = {
   closures: [{ date: '2026-12-24' }, { date: '2026-12-25' }],
   company: { name: 'Brasserie Lindeboom BV', enterpriseNumber: 'BE 0123.456.789' },
   widgetFormId: 'mjrbnz296awyjw',
+  widgetUrl: 'https://widget.tallores.com/form/mjrbnz296awyjw',
   vouchers: { enabled: true, url: 'https://vouchers.tallores.com/lindeboom' },
   maxOnlinePartySize: 10,
   siteUrl: 'https://lindeboom.tallores.site',

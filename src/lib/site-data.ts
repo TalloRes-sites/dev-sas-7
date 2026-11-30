@@ -33,6 +33,7 @@ export const restaurantSchema = z.object({
   closures: z.array(z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD') })),
   company: z.object({ name: z.string(), enterpriseNumber: z.string() }),
   widgetFormId: z.string().min(1),
+  widgetUrl: z.url({ protocol: /^https?$/ }).refine((u) => !/[?#]/.test(u), 'widgetUrl must not have a query or hash').optional(),
   vouchers: z.object({ enabled: z.boolean(), url: z.string().optional() }),
   maxOnlinePartySize: z.number().int().positive().optional(),
   siteUrl: z.url().refine((u) => !u.endsWith('/'), 'siteUrl must not end with /'),

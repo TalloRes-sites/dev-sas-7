@@ -27,6 +27,6 @@ d.querySelectorAll('[data-today-until]').forEach(function(e){e.textContent=r.len
 d.querySelectorAll('[data-today-wrap]').forEach(function(e){e.hidden=false});
 d.querySelectorAll('[data-day="'+day+'"]').forEach(function(e){e.classList.add('is-today')});}
 d.querySelectorAll('[data-map]').forEach(function(b){b.addEventListener('click',function(){var f=d.createElement('iframe');f.src=b.dataset.map;f.title=b.dataset.title;var box=b.closest('.mapbox');box.innerHTML='';box.style.padding='0';box.appendChild(f)})});
-addEventListener('message',function(e){if(e.origin!=='https://widget.tallores.com')return;var m=e.data;if(m&&m.type==='tallores:resize'&&m.height>0){d.querySelectorAll('iframe[data-widget]').forEach(function(f){f.style.height=m.height+'px';f.style.minHeight='0'})}});
+addEventListener('message',function(e){var m=e.data;if(m&&m.type==='tallores:resize'&&m.height>0){d.querySelectorAll('iframe[data-widget]').forEach(function(f){if(e.origin!==new URL(f.src).origin)return;f.style.height=m.height+'px';f.style.minHeight='0'})}});
 var dl=d.getElementById('tr-book');if(dl&&dl.showModal){d.querySelectorAll('[data-open-book]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var f=dl.querySelector('iframe');if(!f.src)f.src=f.dataset.src;dl.showModal()})});
 dl.querySelector('[data-close-book]').addEventListener('click',function(){dl.close()})}})();`;

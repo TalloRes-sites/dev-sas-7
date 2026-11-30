@@ -12,6 +12,15 @@ async function open(page: Page, path: string) {
   return errors;
 }
 
+/** The page iframe loads the widget in the page language, without its title. */
+async function expectWidgetLang(page: Page, lang: string) {
+  const frame = page.locator('iframe[data-widget]');
+  const src = new URL((await frame.getAttribute('src'))!);
+  expect(src.searchParams.getAll('lang')).toEqual([lang]);
+  expect(src.searchParams.getAll('showTitle')).toEqual(['false']);
+  await expect(page.locator('iframe[data-widget-dialog]')).toHaveAttribute('data-src', src.href);
+}
+
 test('root redirects to the main language', async ({ page }) => {
   await open(page, '/');
   await expect(page).toHaveURL(new RegExp(`/${MAIN}/$`));
@@ -56,9 +65,10 @@ test.describe('mobile', () => {
     await open(page, `/${MAIN}/`);
     const bar = page.locator('a[data-open-book]');
     await expect(bar).toBeVisible();
+    const widget = (await page.locator('iframe[data-widget]').getAttribute('src'))!;
     await bar.click();
     await expect(page.locator('dialog#tr-book')).toHaveAttribute('open', '');
-    await expect(page.locator('dialog#tr-book iframe')).toHaveAttribute('src', /widget\.tallores\.com/);
+    await expect(page.locator('dialog#tr-book iframe')).toHaveAttribute('src', widget);
     await page.locator('[data-close-book]').click();
     await expect(page.locator('dialog#tr-book')).not.toHaveAttribute('open', '');
   });
@@ -70,8 +80,12 @@ test.describe('mobile', () => {
     await picker.locator('summary').click();
     const other = picker.locator('a:not([aria-current])').first();
     const lang = await other.getAttribute('lang');
+    await expectWidgetLang(page, MAIN);
     await other.click();
     await expect(page.locator('html')).toHaveAttribute('lang', lang!);
+    await expectWidgetLang(page, lang!);
+    await page.locator('a[data-open-book]').click();
+    await expect(page.locator('dialog#tr-book iframe')).toHaveAttribute('src', new RegExp(`[?&]showTitle=false&lang=${lang}(&|$)`));
   });
 });
 
@@ -83,8 +97,16 @@ test.describe('desktop', () => {
     const links = page.locator('nav.d-only a[hreflang]');
     test.skip(!(await links.count()), 'single-language site');
     const lang = await links.first().getAttribute('hreflang');
+    await expectWidgetLang(page, MAIN);
+    // Listen before switching: the switch itself must load the widget in the new language.
+    const widget = new URL((await page.locator('iframe[data-widget]').getAttribute('src'))!);
+    const request = page.waitForRequest((q) => q.url().startsWith(widget.origin + widget.pathname) && new URL(q.url()).searchParams.get('lang') === lang);
     await links.first().click();
     await expect(page.locator('html')).toHaveAttribute('lang', lang!);
+    await expectWidgetLang(page, lang!);
+    // The iframe is lazy, so scroll to it before checking the request.
+    await page.locator('iframe[data-widget]').scrollIntoViewIfNeeded();
+    expect(new URL((await request).url()).searchParams.get('showTitle')).toBe('false');
     await expect(page.locator('h1')).toHaveCount(1);
   });
 

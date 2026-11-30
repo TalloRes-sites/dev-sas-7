@@ -70,7 +70,7 @@ export function buildCtx(r: RestaurantData, c: SiteContent, lang: Lang, today = 
     }),
     closures,
     groupLine: r.maxOnlinePartySize ? L.groupLine.replace('{n}', String(r.maxOnlinePartySize)).replace('{phone}', tel) : '',
-    widgetSrc: widgetUrl(r, { lang, hideHeader: true, primary: pal.wp, secondary: pal.ws }),
+    widgetSrc: widgetUrl(r, { lang, showTitle: false, hideHeader: true, primary: pal.wp, secondary: pal.ws }),
     langs: c.languages.map((l) => ({ code: l, href: langPath(l), current: l === lang })),
     mapSrc,
     routeHref: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${name}, ${addr}`)}`,

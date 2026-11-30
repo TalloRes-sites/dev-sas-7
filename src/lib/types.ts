@@ -67,8 +67,10 @@ export interface RestaurantData {
   hours: DayHours[];
   closures: Closure[];
   company: { name: string; enterpriseNumber: string };
-  /** Widget form id, as in https://widget.tallores.com/form/<id> */
+  /** Widget form id. Only used when `widgetUrl` is not set: https://widget.tallores.com/form/<id> */
   widgetFormId: string;
+  /** Full widget URL including the form id, e.g. https://widget-dev.tallores.com/form/mph5cris9q7tx */
+  widgetUrl?: string;
   vouchers: { enabled: boolean; url?: string };
   /** Max party size for online booking. Drives the group line. */
   maxOnlinePartySize?: number;

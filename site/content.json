@@ -84,7 +84,19 @@
   "gallery": [],
   "galleryOn": false,
   "vouchersOn": true,
-  "menus": [],
+  "menus": [
+    {
+      "id": "1796045638085",
+      "url": "assets/a452e2681fb22823.pdf",
+      "uploadedAt": "2026-11-30",
+      "name": {
+        "nl": "sas7-menu"
+      },
+      "description": {
+        "nl": "Wintermenu Sas7"
+      }
+    }
+  ],
   "socials": {},
   "seo": {
     "title": {

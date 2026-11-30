@@ -91,7 +91,15 @@ describe('SEO and GEO', () => {
   });
 
   it('widget URL carries language, header and theme', () => {
-    expect(widgetUrl(R, { lang: 'fr', hideHeader: true, primary: '#7a1f2b', secondary: '#f7f1e8' }))
-      .toBe('https://widget.tallores.com/form/mjrbnz296awyjw?iframe=true&lang=fr&header=0&primary=7a1f2b&secondary=f7f1e8');
+    expect(widgetUrl(R, { lang: 'fr', showTitle: false, hideHeader: true, primary: '#7a1f2b', secondary: '#f7f1e8' }))
+      .toBe('https://widget.tallores.com/form/mjrbnz296awyjw?iframe=true&showTitle=false&lang=fr&header=0&primary=7a1f2b&secondary=f7f1e8');
+  });
+
+  it('widget URL uses the full widgetUrl as is, or the default URL with widgetFormId', () => {
+    const r = { ...R, widgetUrl: 'https://widget-dev.tallores.com/form/mph5cris9q7tx' };
+    const expected = 'https://widget-dev.tallores.com/form/mph5cris9q7tx?iframe=true&lang=nl';
+    expect(widgetUrl(r, { lang: 'nl' })).toBe(expected);
+    expect(llmsTxt(r, demoContent())).toContain(`Book a table: ${expected}`);
+    expect(widgetUrl({ widgetFormId: 'abc' })).toBe('https://widget.tallores.com/form/abc?iframe=true');
   });
 });

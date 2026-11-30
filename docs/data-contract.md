@@ -28,7 +28,8 @@ practical rules.
   "hours": [ { "day": 1, "ranges": [["12:00", "14:00"], ["18:00", "22:00"]] } ],  // day 0 = Monday
   "closures": [ { "date": "2026-12-24" } ],     // past dates are ignored at build time
   "company": { "name": "Brasserie Lindeboom BV", "enterpriseNumber": "BE 0123.456.789" },
-  "widgetFormId": "mjrbnz296awyjw",             // https://widget.tallores.com/form/<id>
+  "widgetFormId": "mjrbnz296awyjw",             // only used without widgetUrl: https://widget.tallores.com/form/<id>
+  "widgetUrl": "https://widget.tallores.com/form/mjrbnz296awyjw", // optional; full URL with form id, no query or hash
   "vouchers": { "enabled": true, "url": "https://vouchers.tallores.com/lindeboom" },
   "maxOnlinePartySize": 10,                     // optional; drives "More than 10 people? Call us"
   "siteUrl": "https://lindeboom.tallores.site"  // canonical URL, no trailing slash

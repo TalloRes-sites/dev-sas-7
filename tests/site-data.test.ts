@@ -4,10 +4,19 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { text } from '../src/lib/content';
-import { applyTranslations, loadSite, publishedLanguages, resolveAsset, sourceHash, translationsSchema, type Translations } from '../src/lib/site-data';
+import { applyTranslations, loadSite, publishedLanguages, resolveAsset, restaurantSchema, sourceHash, translationsSchema, type Translations } from '../src/lib/site-data';
 import { DEMO_RESTAURANT as R, demoContent } from './fixtures';
 
 const tr = (t: Partial<Translations>): Translations => translationsSchema.parse(t);
+
+describe('widgetUrl', () => {
+  const valid = (widgetUrl?: string) => restaurantSchema.safeParse({ ...R, widgetUrl }).success;
+  it('is an optional http(s) URL without query or hash', () => {
+    expect(valid()).toBe(true);
+    expect(valid('http://localhost:5000/form/mph5cris9q7tx')).toBe(true);
+    for (const bad of ['', 'widget.example.com', 'javascript:alert(1)', 'https://widget.example.com/form/abc?x=1']) expect(valid(bad)).toBe(false);
+  });
+});
 
 describe('published languages', () => {
   it('always includes nl, en and fr, main language first', () => {
