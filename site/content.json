@@ -1,6 +1,6 @@
 {
-  "template": "minimal",
-  "palette": "Wit",
+  "template": "bold",
+  "palette": "Mosterd",
   "languages": [
     "nl",
     "en"
@@ -26,24 +26,24 @@
       "en": "Food and drinks"
     },
     "menuTitle": {
-      "nl": "Menu",
-      "fr": "Menu",
-      "en": "Menu"
+      "nl": "De kaart",
+      "fr": "La carte",
+      "en": "The menu"
     },
     "reserveTitle": {
-      "nl": "Reserveren",
-      "fr": "Réserver",
-      "en": "Book"
+      "nl": "Tafel nodig?",
+      "fr": "Besoin d'une table ?",
+      "en": "Need a table?"
     },
     "reserveIntro": {
-      "nl": "Kies je dag en uur, je krijgt meteen een bevestiging.",
-      "fr": "Choisissez le jour et l'heure, vous recevez tout de suite une confirmation.",
-      "en": "Pick a day and time, you get a confirmation straight away."
+      "nl": "Reserveer hieronder. Walk-ins zijn welkom zolang er plek is.",
+      "fr": "Réservez ci-dessous. Sans réservation, bienvenue tant qu’il y a de la place.",
+      "en": "Book below. Walk-ins are welcome while there is room."
     },
     "vouchersTitle": {
-      "nl": "Schenk een avond aan tafel.",
-      "fr": "Offrez une soirée à table.",
-      "en": "Give an evening at our table."
+      "nl": "Cadeau doen?",
+      "fr": "Un cadeau ?",
+      "en": "Treat someone?"
     },
     "vouchersText": {
       "nl": "Cadeaubonnen, meteen in de mailbox.",
@@ -56,19 +56,19 @@
       "en": "Practical"
     },
     "hoursTitle": {
-      "nl": "Openingsuren",
-      "fr": "Heures d'ouverture",
-      "en": "Opening hours"
+      "nl": "Open",
+      "fr": "Ouvert",
+      "en": "Open"
     },
     "locationTitle": {
-      "nl": "Adres",
-      "fr": "Adresse",
-      "en": "Address"
+      "nl": "Waar",
+      "fr": "Où",
+      "en": "Where"
     },
     "contactTitle": {
-      "nl": "Contact",
-      "fr": "Contact",
-      "en": "Contact"
+      "nl": "Bel of volg",
+      "fr": "Appelez ou suivez",
+      "en": "Call or follow"
     }
   },
   "edited": [
