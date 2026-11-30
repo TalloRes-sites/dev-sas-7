@@ -12,6 +12,7 @@ import Img from '../../components/Img.astro';
 import LangLinks from '../../components/LangLinks.astro';
 import LangPicker from '../../components/LangPicker.astro';
 import MapBox from '../../components/MapBox.astro';
+import MenuPdfs from '../../components/MenuPdfs.astro';
 import MobileBar from '../../components/MobileBar.astro';
 import WidgetFrame from '../../components/WidgetFrame.astro';
 import type { Ctx } from '../../lib/ctx';
@@ -88,6 +89,7 @@ const offs = ['0px', '80px', '24px'];
               </a>
             ))}
           </div>
+          <MenuPdfs x={x} headingStyle="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:32px" frameStyle={`border:1px solid ${c.line};background:${c.card}`} />
         </div>
       </section>
     )}

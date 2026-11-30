@@ -10,6 +10,7 @@ import Img from '../../components/Img.astro';
 import LangLinks from '../../components/LangLinks.astro';
 import LangPicker from '../../components/LangPicker.astro';
 import MapBox from '../../components/MapBox.astro';
+import MenuPdfs from '../../components/MenuPdfs.astro';
 import MobileBar from '../../components/MobileBar.astro';
 import WidgetFrame from '../../components/WidgetFrame.astro';
 import type { Ctx } from '../../lib/ctx';
@@ -72,6 +73,7 @@ const rot = ['-1.5deg', '1deg', '-0.5deg', '1.5deg'];
             </a>
           ))}
         </div>
+        <MenuPdfs x={x} headingClass="b-anton" headingStyle="font-size:40px;line-height:1" frameStyle={`border:3px solid ${ink};border-radius:20px;background:${c.card}`} />
       </section>
     )}
 

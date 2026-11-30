@@ -11,6 +11,7 @@ import Img from '../../components/Img.astro';
 import LangLinks from '../../components/LangLinks.astro';
 import LangPicker from '../../components/LangPicker.astro';
 import MapBox from '../../components/MapBox.astro';
+import MenuPdfs from '../../components/MenuPdfs.astro';
 import MobileBar from '../../components/MobileBar.astro';
 import WidgetFrame from '../../components/WidgetFrame.astro';
 import type { Ctx } from '../../lib/ctx';
@@ -87,6 +88,7 @@ const DOC_ICON = ['M7 3h7l5 5v13H7z', 'M14 3v5h5M10 13h6M10 17h6'];
             </a>
           ))}
         </div>
+        <MenuPdfs x={x} headingClass="cf-serif" headingStyle="font-size:26px" frameStyle={`border:1px solid ${c.line};border-radius:24px;background:${c.card}`} />
       </section>
     )}
 

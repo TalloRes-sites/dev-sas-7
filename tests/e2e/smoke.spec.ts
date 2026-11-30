@@ -51,6 +51,31 @@ test('map loads only after a click', async ({ page }, info) => {
   info.annotations.push({ type: 'map', description: 'loaded after click' });
 });
 
+for (const supported of [true, false]) {
+  test(`menu PDFs: inline on desktop, only links on mobile (PDF viewer ${supported ? 'on' : 'off'})`, async ({ page, isMobile }) => {
+    await page.addInitScript((v) => Object.defineProperty(Navigator.prototype, 'pdfViewerEnabled', { get: () => v }), supported);
+    let requests = 0;
+    // Headless Chromium has no PDF viewer: serve a blank page instead of starting a download.
+    await page.route(/\.pdf$/, (r) => { requests++; return r.fulfill({ contentType: 'text/html', body: '' }); });
+    await open(page, `/${MAIN}/`);
+    const box = page.locator('[data-pdfs]');
+    test.skip(!(await box.count()), 'no menu PDFs on this site');
+    const frame = box.locator('iframe').first();
+    if (supported && !isMobile) {
+      await frame.scrollIntoViewIfNeeded();
+      await expect(frame).toBeVisible();
+      await expect(frame).toHaveAttribute('src', (await frame.getAttribute('data-pdf'))!);
+      await expect.poll(() => requests).toBeGreaterThan(0);
+    } else {
+      await expect(box).toBeHidden();
+      await page.locator('#menu').scrollIntoViewIfNeeded();
+      expect(await frame.getAttribute('src')).toBeNull();
+      expect(requests).toBe(0);
+    }
+    await expect(page.locator('#menu a[href$=".pdf"]').first()).toBeVisible();
+  });
+}
+
 test('privacy page is linked and renders', async ({ page }) => {
   await open(page, `/${MAIN}/`);
   await page.locator('footer a[href="privacy/"]').click();
