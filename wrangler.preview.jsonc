@@ -20,7 +20,7 @@
       "name": "restosite-preview-dev",
       "routes": [{ "pattern": "restosite-dev.tallores.site", "custom_domain": true }],
       "vars": {
-        "TALLORES_API_URL": "https://diverse-puma-severely.ngrok-free.app",
+        "TALLORES_API_URL": "https://api-dev.tallores.com",
         "APP_ORIGINS": "https://dev.tallores.com https://app-dev.tallores.com http://localhost:3000"
       }
     },
