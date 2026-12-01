@@ -1,0 +1,36 @@
+// Live preview Worker, shared by all restaurants (see docs/preview.md). The restaurant sites use wrangler.jsonc.
+// The environment is chosen when building, with CLOUDFLARE_ENV=dev or CLOUDFLARE_ENV=production.
+// Without it you get the local settings below (mock API), which have no domain.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "restosite-preview-local",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Request logs contain the URL, and so the preview token.
+  "observability": { "enabled": false },
+  "vars": {
+    "TALLORES_API_URL": "http://localhost:8788",
+    "APP_ORIGINS": "http://localhost:8788"
+  },
+  "env": {
+    "dev": {
+      "name": "restosite-preview-dev",
+      "routes": [{ "pattern": "restosite-dev.tallores.site", "custom_domain": true }],
+      "vars": {
+        "TALLORES_API_URL": "https://diverse-puma-severely.ngrok-free.app",
+        "APP_ORIGINS": "https://dev.tallores.com https://app-dev.tallores.com http://localhost:3000"
+      }
+    },
+    "production": {
+      "name": "restosite-preview",
+      "routes": [{ "pattern": "restosite.tallores.site", "custom_domain": true }],
+      "vars": {
+        "TALLORES_API_URL": "https://api.tallores.com",
+        "APP_ORIGINS": "https://app.tallores.com"
+      }
+    }
+  }
+}

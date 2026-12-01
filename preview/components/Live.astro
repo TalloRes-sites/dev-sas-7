@@ -1,0 +1,11 @@
+---
+// Preview script and its settings. With `drafts` the page also shows drafts from the TalloRes app.
+import { appOrigins } from '../lib/request';
+
+interface Props { drafts?: boolean }
+const { drafts = false } = Astro.props;
+---
+<template id="tr-live" data-origins={JSON.stringify(appOrigins())} data-drafts={drafts ? '' : undefined}></template>
+<script>
+  import '../lib/live';
+</script>

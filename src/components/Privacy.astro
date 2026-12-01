@@ -2,7 +2,7 @@
 // Privacy page per language (footer link "privacy/"). Uses the template palette and system fonts.
 import type { Ctx } from '../lib/ctx';
 import { privacyText } from '../lib/privacy';
-import { langPath, pageUrl } from '../lib/seo';
+import { pageUrl } from '../lib/seo';
 
 interface Props { x: Ctx }
 const { x } = Astro.props;
@@ -23,7 +23,7 @@ const alternates = x.c.languages.length > 1 ? x.c.languages.map((l) => ({ hrefla
   </head>
   <body style={`margin:0;background:${c.bg};color:${c.text};font:17px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif`}>
     <main style="max-width:720px;margin:0 auto;padding:56px 24px 80px">
-      <p style="margin:0 0 32px"><a href={langPath(x.lang)} style={`color:${c.accentText}`}>← {p.back}</a></p>
+      <p style="margin:0 0 32px"><a href={x.langs.find((l) => l.current)?.href} style={`color:${c.accentText}`}>← {p.back}</a></p>
       <h1 style="margin:0 0 8px;font-size:clamp(32px,6vw,44px);line-height:1.15">{p.title}</h1>
       <p style={`margin:0 0 40px;color:${c.muted}`}>{x.name}</p>
       {p.sections.map((s) => (

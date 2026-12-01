@@ -1,0 +1,69 @@
+# Builds the live preview (docs/preview.md) and deploys it to one Worker for all restaurants,
+# first to dev (restosite-dev.tallores.site), then to production (restosite.tallores.site).
+#
+# Restaurant repos get a copy of this file but must never deploy the shared Worker, so the job only
+# runs in the template repo.
+#
+# Uses secrets.CLOUDFLARE_API_TOKEN and secrets.CLOUDFLARE_ACCOUNT_ID, like deploy.yml.
+name: Deploy preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'TalloRes-sites/RestoSite'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type check and unit tests
+        run: npm run check
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Build (local settings) and test
+        run: npm run preview-site:build && npm run preview-site:e2e
+      # The environment is part of the build, so each one needs its own build. CLOUDFLARE_ENV is only
+      # for the build: the generated config already holds that environment's settings.
+      - name: Build for dev
+        run: npm run preview-site:build
+        env:
+          CLOUDFLARE_ENV: dev
+      - name: Deploy to dev
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config dist-preview/server/wrangler.json
+      - name: Build for production
+        run: npm run preview-site:build
+        env:
+          CLOUDFLARE_ENV: production
+      - name: Deploy to production
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config dist-preview/server/wrangler.json
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-preview-traces
+          path: test-results/
+          retention-days: 7

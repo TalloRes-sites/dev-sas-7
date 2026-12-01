@@ -31,6 +31,10 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Smoke tests (desktop + mobile)
         run: npm run e2e
+      # The live preview is only deployed from the template repo, and its tests need the demo data.
+      - name: Build and test the live preview
+        if: github.repository == 'TalloRes-sites/RestoSite'
+        run: npm run preview-site:build && npm run preview-site:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

@@ -8,3 +8,5 @@ playwright-report/
 .env.*
 .claude/settings.local.json
 .tmp/
+dist-preview/
+.dev.vars*

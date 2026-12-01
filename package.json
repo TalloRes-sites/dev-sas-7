@@ -15,11 +15,16 @@
     "verify": "tsx scripts/verify-dist.ts",
     "e2e": "playwright test",
     "translations:status": "tsx scripts/translations-status.ts",
-    "deploy": "wrangler deploy",
+    "deploy": "wrangler deploy --config wrangler.jsonc",
     "templates:check": "tsx scripts/templates-check.ts",
-    "demo:site": "tsx scripts/make-demo-site.ts"
+    "demo:site": "tsx scripts/make-demo-site.ts",
+    "preview-site:dev": "astro dev --config astro.preview.config.mjs",
+    "preview-site:build": "astro build --config astro.preview.config.mjs",
+    "preview-site:mock": "tsx scripts/preview-mock-api.ts",
+    "preview-site:e2e": "playwright test --config playwright.preview.config.ts"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "14.4.9",
     "@fontsource/anton": "5.3.0",
     "@fontsource/cormorant-garamond": "5.3.0",
     "@fontsource/dm-sans": "5.3.0",
@@ -31,6 +36,7 @@
     "@fontsource/playfair-display": "5.3.0",
     "@fontsource/source-sans-3": "5.3.1",
     "astro": "7.4.11",
+    "idiomorph": "0.8.0",
     "sharp": "0.35.5",
     "zod": "4.6.7"
   },

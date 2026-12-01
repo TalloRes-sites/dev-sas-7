@@ -1,0 +1,20 @@
+---
+// Preview of a restaurant site. GET renders the saved content, POST renders an unsaved draft.
+// The template comes from the content, so all five are in this build (the static build has one).
+import Live from '../../../components/Live.astro';
+import { loadPage } from '../../../lib/request';
+import type { TemplateId } from '../../../../src/lib/types';
+import Bold from '../../../../src/templates/bold/Site.astro';
+import Cafe from '../../../../src/templates/cafe/Site.astro';
+import Klassiek from '../../../../src/templates/klassiek/Site.astro';
+import Minimal from '../../../../src/templates/minimal/Site.astro';
+import Trattoria from '../../../../src/templates/trattoria/Site.astro';
+
+const SITES: Record<TemplateId, typeof Klassiek> = { klassiek: Klassiek, minimal: Minimal, bold: Bold, trattoria: Trattoria, cafe: Cafe };
+
+const x = await loadPage(Astro.request, Astro.params, { drafts: true });
+if (x instanceof Response) return x;
+const Site = SITES[x.c.template];
+---
+<Site x={x} />
+<Live drafts />

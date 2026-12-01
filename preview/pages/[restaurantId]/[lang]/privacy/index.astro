@@ -1,0 +1,10 @@
+---
+import Live from '../../../../components/Live.astro';
+import { loadPage } from '../../../../lib/request';
+import Privacy from '../../../../../src/components/Privacy.astro';
+
+const x = await loadPage(Astro.request, Astro.params);
+if (x instanceof Response) return x;
+---
+<Privacy x={x} />
+<Live />

@@ -22,6 +22,9 @@ npm run verify [-- --strict]         # checks dist/; --strict also fails on miss
 npm run templates:check [-- --screens] [ids…]   # build + verify site/ data with every template → .tmp/templates/
 npm run e2e                          # Playwright smoke tests (needs a build; npx playwright install chromium once)
 npm run translations:status [-- --json]
+npm run preview-site:mock            # live preview: mock TalloRes API + app, http://localhost:8788/
+npm run preview-site:dev             # live preview itself, http://localhost:4322 (needs the mock API)
+npm run preview-site:build           # dist-preview/; then npm run preview-site:e2e (browser tests, demo data only)
 ```
 
 Point any command at other data with `SITE_DIR=<dir>` (used by `templates:check`). On Windows, keep
@@ -36,7 +39,8 @@ Point any command at other data with `SITE_DIR=<dir>` (used by `templates:check`
 - `assets/`: photos and PDFs, referenced by relative paths (`assets/hero.jpg`).
 - `translations.json` is the only file in `site/` that agents write.
 
-**Flow**: `src/lib/site-data.ts` `loadSite()` validates with zod → merges the translations overlay
+**Flow**: `src/lib/site-data.ts` `loadSite()` (schemas, overlay and asset URLs are in `site-model.ts`, which must
+not use `node:fs`) validates with zod → merges the translations overlay
 (TalloRes value > overlay > main-language fallback; a `source` hash marks stale entries) → adds the
 required languages nl/en/fr → resolves `assets/…` to `/assets/…`. Then `src/lib/ctx.ts`
 `buildCtx()` makes the view model `x` that every template receives. Pages
@@ -60,6 +64,12 @@ base CSS, page script). Shared pieces are in `src/components/`. Photos always go
 when you change the content model or field limits, and ask before changing either. The one
 deliberate local change: `seo.ts` `absUrl()` makes `/assets/` URLs absolute.
 
+**Live preview (`preview/`)**, specified in `docs/preview.md`: a second build of the same templates
+(`astro.preview.config.mjs`, `wrangler.preview.jsonc`) that renders on request in one Worker shared by all
+restaurants. It gets its data from the TalloRes API, and unsaved drafts from the app via `postMessage`. It
+updates the page in place, so `apply()` in `SITE_SCRIPT` must be safe to run again. Always pass `--config` to
+`wrangler deploy`: after a preview build, a plain `wrangler deploy` deploys the preview.
+
 **Escaping**: the view model holds raw strings and Astro escapes `{expr}`. Never use `set:html` on
 data. JSON-LD is the exception and escapes `<` in `Head.astro`. Astro does not escape `<` inside
 quoted attributes; that is safe HTML.
@@ -79,9 +89,12 @@ changing templates. The project-specific section is still to be filled in.
 
 ## CI/CD
 
-- `ci.yml` (PRs): check → build → `verify --strict` → `templates:check` → e2e.
+- `ci.yml` (PRs): check → build → `verify --strict` → `templates:check` → e2e → preview build + e2e
+  (template repo only).
 - One branch, one Worker: `main` is production.
 - `deploy.yml` (push to main, `repository_dispatch: tallores-data-changed`, manual):
   check → build → verify (non-strict, so a data push is never blocked by a missing translation) →
   `wrangler deploy` to `$CF_WORKER_NAME`. Every trigger builds and deploys `main`.
   Deploy is skipped when the repo variable `CF_WORKER_NAME` is unset, as in this template repo.
+- `deploy-preview.yml` (push to main, manual; template repo only): tests the live preview, then deploys it to
+  dev and production.

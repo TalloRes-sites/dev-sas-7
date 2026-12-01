@@ -64,6 +64,9 @@ Exactly what the CMS stores (`defaultContent()` in `src/lib/content.ts` creates 
 - Upload originals of at least 1600 px wide for hero photos. Keep file names stable: translations of
   alt texts are keyed by the `url` value.
 
+The live preview gets the same data from the TalloRes API, with absolute CDN URLs for the assets. See
+[preview.md](preview.md).
+
 ## Triggering a rebuild without a commit
 
 When data that only lives in TalloRes changes (hours, closures, vouchers), either commit the new

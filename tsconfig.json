@@ -6,6 +6,7 @@
   ],
   "exclude": [
     "dist",
+    "dist-preview",
     "node_modules",
     ".tmp"
   ],

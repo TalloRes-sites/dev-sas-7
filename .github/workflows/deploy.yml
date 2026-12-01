@@ -66,7 +66,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --name ${{ env.CF_WORKER_NAME }}
+          command: deploy --config wrangler.jsonc --name ${{ env.CF_WORKER_NAME }}
       - name: Not deployed
         if: env.CF_WORKER_NAME == ''
         run: echo "::notice::Built and verified, not deployed (CF_WORKER_NAME unset)."
