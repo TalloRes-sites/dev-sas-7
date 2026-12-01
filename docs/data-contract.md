@@ -49,8 +49,8 @@ Exactly what the CMS stores (`defaultContent()` in `src/lib/content.ts` creates 
 - `fields`: copy per field and language (`{ "tagline": { "nl": "…" } }`). Limits are in
   `FIELD_LIMITS` (`src/lib/catalog.ts`).
 - `labels`: fixed labels per language, in the same format as `fields`
-  (`{ "reserve": { "nl": "Reserveren", "en": "Book", "fr": "Réserver" } }`). `days` has a list of seven
-  texts per language, starting with Monday. Keep `{n}` and `{phone}` in `groupLine`. `defaultLabels()` in
+  (`{ "reserve": { "nl": "Reserveren", "en": "Book", "fr": "Réserver" } }`). The weekdays
+  are `monday` to `sunday`. Keep `{n}` and `{phone}` in `groupLine`. `defaultLabels()` in
   `src/lib/labels.ts` returns all labels. Missing or empty labels use the default text for that language,
   or the English one if there is none. Unknown labels are ignored.
 - `heroPhoto`, `aboutPhoto`, `gallery[]`: `{ "url": "assets/hero.jpg", "alt": { "nl": "…" } }`.

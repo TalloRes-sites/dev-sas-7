@@ -14,9 +14,13 @@ export interface Labels {
   privacy: string; madeBy: string;
   /** {n} = party size, {phone} = phone number */
   groupLine: string;
-  days: [string, string, string, string, string, string, string];
+  monday: string; tuesday: string; wednesday: string; thursday: string;
+  friday: string; saturday: string; sunday: string;
   chooseLanguage: string; close: string;
 }
+
+/** Label keys of the weekdays, by day number (0 = Monday). */
+export const DAY_KEYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as const satisfies readonly (keyof Labels)[];
 
 const NL: Labels = {
   navAbout: 'Over ons', navMenu: 'Menukaart', navInfo: 'Info', navContact: 'Contact',
@@ -27,7 +31,8 @@ const NL: Labels = {
   viewMenu: 'Bekijk de kaart (PDF)', updatedOn: 'Bijgewerkt op', pdf: 'PDF',
   privacy: 'Privacybeleid', madeBy: 'Website door TalloRes',
   groupLine: 'Meer dan {n} personen? Bel ons op {phone}.',
-  days: ['Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag', 'Zondag'],
+  monday: 'Maandag', tuesday: 'Dinsdag', wednesday: 'Woensdag', thursday: 'Donderdag',
+  friday: 'Vrijdag', saturday: 'Zaterdag', sunday: 'Zondag',
   chooseLanguage: 'Taal kiezen', close: 'Sluiten',
 };
 const FR: Labels = {
@@ -39,7 +44,8 @@ const FR: Labels = {
   viewMenu: 'Voir la carte (PDF)', updatedOn: 'Mis à jour le', pdf: 'PDF',
   privacy: 'Politique de confidentialité', madeBy: 'Site web par TalloRes',
   groupLine: 'Plus de {n} personnes ? Appelez-nous au {phone}.',
-  days: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'],
+  monday: 'Lundi', tuesday: 'Mardi', wednesday: 'Mercredi', thursday: 'Jeudi',
+  friday: 'Vendredi', saturday: 'Samedi', sunday: 'Dimanche',
   chooseLanguage: 'Choisir la langue', close: 'Fermer',
 };
 const EN: Labels = {
@@ -51,7 +57,8 @@ const EN: Labels = {
   viewMenu: 'View the menu (PDF)', updatedOn: 'Updated on', pdf: 'PDF',
   privacy: 'Privacy policy', madeBy: 'Website by TalloRes',
   groupLine: 'More than {n} people? Call us on {phone}.',
-  days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+  monday: 'Monday', tuesday: 'Tuesday', wednesday: 'Wednesday', thursday: 'Thursday',
+  friday: 'Friday', saturday: 'Saturday', sunday: 'Sunday',
   chooseLanguage: 'Choose language', close: 'Close',
 };
 
@@ -66,11 +73,8 @@ export const LABEL_KEYS = Object.keys(NL) as (keyof Labels)[];
 export const defaultLabels = (): SiteLabels => Object.fromEntries(LABEL_KEYS.map((k) =>
   [k, Object.fromEntries(Object.entries(ALL).map(([l, v]) => [l, v[k]]))]));
 
-/** Whether a label has text. `days` needs all seven. */
-export const hasLabel = (own: SiteLabels, key: keyof Labels, lang: Lang): boolean => {
-  const v: string | string[] | undefined = own[key]?.[lang];
-  return Array.isArray(v) ? v.every((s) => s.trim()) : !!v?.trim();
-};
+/** Whether a label has text. */
+export const hasLabel = (own: SiteLabels, key: keyof Labels, lang: Lang): boolean => !!own[key]?.[lang]?.trim();
 
 /** Labels in a language: from content.json, or else the default. */
 export const labels = (lang: Lang, own: SiteLabels): Labels => Object.fromEntries(LABEL_KEYS.map((k) =>

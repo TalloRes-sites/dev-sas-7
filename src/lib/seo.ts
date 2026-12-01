@@ -1,5 +1,5 @@
 import { localized, text } from './content';
-import { labels } from './labels';
+import { DAY_KEYS, labels } from './labels';
 import { widgetUrl } from './widget';
 import type { Lang, RestaurantData, SiteContent } from './types';
 
@@ -89,7 +89,7 @@ export function llmsTxt(r: RestaurantData, c: SiteContent): string {
   const hours = r.hours.length
     ? [0, 1, 2, 3, 4, 5, 6].map((d) => {
       const h = r.hours.find((x) => x.day === d);
-      return `- ${L.days[d]}: ${h && h.ranges.length ? h.ranges.map(([a, b]) => `${a}-${b}`).join(', ') : L.closed}`;
+      return `- ${L[DAY_KEYS[d]]}: ${h && h.ranges.length ? h.ranges.map(([a, b]) => `${a}-${b}`).join(', ') : L.closed}`;
     }).join('\n')
     : '';
   const lines = [

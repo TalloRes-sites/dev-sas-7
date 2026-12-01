@@ -58,7 +58,7 @@ describe('missing translations', () => {
   it('checks extra languages too, but only the texts on the site', () => {
     const c = complete();
     c.languages = ['nl', 'de'];
-    expect(paths(c)).toEqual(expect.arrayContaining(['fields.tagline de', 'labels.days de']));
+    expect(paths(c)).toEqual(expect.arrayContaining(['fields.tagline de', 'labels.monday de', 'labels.sunday de']));
     expect(paths(c).every((p) => p.endsWith(' de'))).toBe(true);
     expect(paths(c)).not.toContain('fields.contactTitle de'); // not in klassiek
     expect(paths(c)).not.toContain('labels.allHours de');
@@ -81,9 +81,9 @@ describe('labels in content.json', () => {
     expect(parse({ reserve: { nl: 'Boek' }, unknown: 1 }).data?.labels).toEqual({ reserve: { nl: 'Boek' } });
   });
 
-  it('are one text per language, or seven for days', () => {
-    expect(parse({ days: { nl: ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'] } }).success).toBe(true);
-    for (const bad of [{ days: { nl: ['ma'] } }, { days: { nl: 'ma' } }, { reserve: { nl: ['a'] } }, { reserve: 'Boek' }]) expect(parse(bad).success).toBe(false);
+  it('are one text per language, also the weekdays', () => {
+    expect(parse({ monday: { nl: 'Ma' } }).success).toBe(true);
+    for (const bad of [{ monday: 'Ma' }, { reserve: { nl: ['a'] } }, { reserve: 'Boek' }]) expect(parse(bad).success).toBe(false);
   });
 });
 

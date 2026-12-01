@@ -147,34 +147,40 @@
       "en": "More than {n} people? Call us on {phone}.",
       "fr": "Plus de {n} personnes ? Appelez-nous au {phone}."
     },
-    "days": {
-      "nl": [
-        "Maandag",
-        "Dinsdag",
-        "Woensdag",
-        "Donderdag",
-        "Vrijdag",
-        "Zaterdag",
-        "Zondag"
-      ],
-      "en": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-      ],
-      "fr": [
-        "Lundi",
-        "Mardi",
-        "Mercredi",
-        "Jeudi",
-        "Vendredi",
-        "Samedi",
-        "Dimanche"
-      ]
+    "monday": {
+      "nl": "Maandag",
+      "en": "Monday",
+      "fr": "Lundi"
+    },
+    "tuesday": {
+      "nl": "Dinsdag",
+      "en": "Tuesday",
+      "fr": "Mardi"
+    },
+    "wednesday": {
+      "nl": "Woensdag",
+      "en": "Wednesday",
+      "fr": "Mercredi"
+    },
+    "thursday": {
+      "nl": "Donderdag",
+      "en": "Thursday",
+      "fr": "Jeudi"
+    },
+    "friday": {
+      "nl": "Vrijdag",
+      "en": "Friday",
+      "fr": "Vendredi"
+    },
+    "saturday": {
+      "nl": "Zaterdag",
+      "en": "Saturday",
+      "fr": "Samedi"
+    },
+    "sunday": {
+      "nl": "Zondag",
+      "en": "Sunday",
+      "fr": "Dimanche"
     },
     "chooseLanguage": {
       "nl": "Taal kiezen",

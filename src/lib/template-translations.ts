@@ -6,12 +6,11 @@ import cafe from '../templates/cafe/translations.json';
 import klassiek from '../templates/klassiek/translations.json';
 import minimal from '../templates/minimal/translations.json';
 import trattoria from '../templates/trattoria/translations.json';
-import type { FieldKey, Lang, Localized, TemplateId } from './types';
+import type { FieldKey, Localized, TemplateId } from './types';
 
 export interface TemplateTranslations {
   fields: Partial<Record<FieldKey, Localized>>;
-  /** One text per language, or seven for `days`. */
-  labels: Record<string, Partial<Record<Lang, string | string[]>>>;
+  labels: Record<string, Localized>;
 }
 
 export const TEMPLATE_TRANSLATIONS: Record<TemplateId, TemplateTranslations> = { klassiek, minimal, bold, trattoria, cafe };

@@ -18,8 +18,8 @@ export type FieldKey =
   | 'vouchersTitle' | 'vouchersText'
   | 'practicalTitle' | 'hoursTitle' | 'locationTitle' | 'contactTitle';
 
-/** Fixed labels per language, like `fields`. `days` has seven texts per language, starting with Monday. */
-export type SiteLabels = { [K in keyof Labels]?: Partial<Record<Lang, Labels[K]>> };
+/** Fixed labels per language, like `fields`. */
+export type SiteLabels = Partial<Record<keyof Labels, Localized>>;
 
 export interface Photo {
   url: string;

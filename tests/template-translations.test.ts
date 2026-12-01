@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FIELD_LIMITS, TEMPLATE_ORDER, TEMPLATES } from '../src/lib/catalog';
-import { defaultLabels, type Labels } from '../src/lib/labels';
+import { DAY_KEYS, defaultLabels, type Labels } from '../src/lib/labels';
 import { REQUIRED_LANGS } from '../src/lib/site-model';
 import { TEMPLATE_TRANSLATIONS } from '../src/lib/template-translations';
 import type { FieldKey } from '../src/lib/types';
@@ -28,6 +28,7 @@ describe.each(TEMPLATE_ORDER)('template translations: %s', (id) => {
 
   it('has the labels the template uses, the same as in labels.ts', () => {
     for (const [, k] of site.matchAll(/\bL\.(\w+)/g)) expect(Object.keys(labels)).toContain(k);
+    expect(Object.keys(labels)).toEqual(expect.arrayContaining([...DAY_KEYS])); // opening hours, see ctx.ts
     for (const [k, v] of Object.entries(labels)) expect(v, k).toEqual(defaultLabels()[k as keyof Labels]);
   });
 });

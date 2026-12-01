@@ -3,7 +3,7 @@
 // pass these through `set:html`.
 import { palette as getPalette, TEMPLATES, type Palette } from './catalog';
 import { localized, text } from './content';
-import { labels, type Labels } from './labels';
+import { DAY_KEYS, labels, type Labels } from './labels';
 import { langPath, socialUrl } from './seo';
 import { widgetUrl } from './widget';
 import type { FieldKey, Lang, Photo, RestaurantData, SiteContent } from './types';
@@ -68,7 +68,7 @@ export function buildCtx(r: RestaurantData, c: SiteContent, lang: Lang, today = 
     hours: [0, 1, 2, 3, 4, 5, 6].map((d) => {
       const h = r.hours.find((x) => x.day === d);
       const closed = !h || !h.ranges.length;
-      return { day: d, label: L.days[d], text: closed ? L.closed : fmtTime(h!.ranges, ' · '), closed };
+      return { day: d, label: L[DAY_KEYS[d]], text: closed ? L.closed : fmtTime(h!.ranges, ' · '), closed };
     }),
     closures,
     groupLine: r.maxOnlinePartySize ? L.groupLine.replace('{n}', String(r.maxOnlinePartySize)).replace('{phone}', tel) : '',

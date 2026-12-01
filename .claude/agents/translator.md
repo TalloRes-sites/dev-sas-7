@@ -22,8 +22,7 @@ restaurant picked in TalloRes.
 1. Run `npm run translations:status -- --json`. Each item has `path` (in `content.json`; menus by id),
    `lang`, `source` (the main-language text) and `limit` (max characters). `source` is only empty
    for labels without a main-language text: use the default in `src/lib/labels.ts`.
-2. Translate every item, following the rules below. `labels.days` needs seven texts, starting with
-   Monday. Keep `{n}` and `{phone}` in `labels.groupLine`.
+2. Translate every item, following the rules below. Keep `{n}` and `{phone}` in `labels.groupLine`.
 3. Compare the other translations in `content.json` with the main-language text.
 
 ## Translation rules

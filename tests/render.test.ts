@@ -47,11 +47,12 @@ describe.each(TEMPLATE_ORDER)('template %s', (id) => {
 
   it('labels come from content.json, in the page and the JSON-LD; missing and empty ones have a default', async () => {
     const c = demoContent(id);
-    c.labels = { reserveTable: { nl: 'Boek <nu>' }, buyVoucher: { nl: ' ' }, days: { nl: ['Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za', 'Zondagje'] } };
+    c.labels = { reserveTable: { nl: 'Boek <nu>' }, buyVoucher: { nl: ' ' }, sunday: { nl: 'Zondagje' } };
     const html = await render(c);
     expect(html).toContain('Boek &lt;nu&gt;');
     expect(html).toContain('"name":"Boek \\u003cnu>"');
     expect(html).toContain('Zondagje');
+    expect(html).toContain('Maandag');
     expect(html).toContain('Cadeaubon kopen');
     expect(html).toContain('Privacybeleid');
   });

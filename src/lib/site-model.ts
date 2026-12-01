@@ -18,8 +18,7 @@ const localizedSchema = z.partialRecord(lang, z.string());
 const time = z.string().regex(/^\d{2}:\d{2}$/, 'expected HH:MM');
 const fieldKey = z.enum(Object.keys(FIELD_LIMITS) as [FieldKey, ...FieldKey[]]);
 /** Like the top level, unknown labels are ignored. */
-const labelsSchema = z.object(Object.fromEntries(LABEL_KEYS.map((k) =>
-  [k, (k === 'days' ? z.partialRecord(lang, z.array(z.string()).length(7)) : localizedSchema).optional()])));
+const labelsSchema = z.object(Object.fromEntries(LABEL_KEYS.map((k) => [k, localizedSchema.optional()])));
 const photo = z.object({ url: z.string().min(1), alt: localizedSchema });
 
 export const restaurantSchema = z.object({
@@ -93,7 +92,7 @@ export function missingTranslations(c: SiteContent): TranslationIssue[] {
   };
   for (const f of Object.keys(template.fields) as FieldKey[]) check(`fields.${f}`, c.fields[f], FIELD_LIMITS[f]);
   for (const k of LABEL_KEYS.filter((key) => key in template.labels)) {
-    const source = hasLabel(c.labels, k, main) ? [c.labels[k]![main]!].flat().join(', ') : '';
+    const source = hasLabel(c.labels, k, main) ? c.labels[k]![main]! : '';
     for (const l of languages) if (!hasLabel(c.labels, k, l)) issues.push({ path: `labels.${k}`, lang: l, source });
   }
   const inUse = new Set<Photo>(photosInUse(c).map((p) => p.photo));
