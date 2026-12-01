@@ -8,9 +8,8 @@ invalid file fails the build with the failing path (e.g. `hours.0.day: Too big`)
 | Path | Owner | Contents |
 |---|---|---|
 | `site/restaurant.json` | TalloRes | `RestaurantData`: facts from TalloRes, never edited on the site |
-| `site/content.json` | TalloRes (website CMS) | `SiteContent`: template, palette, languages, copy, photos, menus, SEO |
+| `site/content.json` | TalloRes (website CMS) | `SiteContent`: template, palette, languages, copy, labels, photos, menus, SEO, with all translations |
 | `site/assets/**` | TalloRes | Uploaded photos (jpg/png/webp/avif), logo, menu PDFs |
-| `site/translations.json` | translator agent | Translations overlay. **TalloRes must not write or delete it.** |
 
 The TypeScript types are in [`src/lib/types.ts`](../src/lib/types.ts). This page lists the
 practical rules.
@@ -45,11 +44,20 @@ Exactly what the CMS stores (`defaultContent()` in `src/lib/content.ts` creates 
 - `template`: `klassiek` | `minimal` | `bold` | `trattoria` | `cafe`. `palette` is a palette name
   of that template; an unknown name falls back to the first palette.
 - `languages`: `languages[0]` is the main language. The site always also publishes **nl, en and
-  fr**; the translator agent fills those.
+  fr**, even when they aren't in `languages`. So every text needs these three languages, plus any
+  others in `languages`. Missing texts fall back to the main language.
 - `fields`: copy per field and language (`{ "tagline": { "nl": "…" } }`). Limits are in
   `FIELD_LIMITS` (`src/lib/catalog.ts`).
+- `labels`: fixed labels per language, in the same format as `fields`
+  (`{ "reserve": { "nl": "Reserveren", "en": "Book", "fr": "Réserver" } }`). `days` has a list of seven
+  texts per language, starting with Monday. Keep `{n}` and `{phone}` in `groupLine`. `defaultLabels()` in
+  `src/lib/labels.ts` returns all labels. Missing or empty labels use the default text for that language,
+  or the English one if there is none. Unknown labels are ignored.
 - `heroPhoto`, `aboutPhoto`, `gallery[]`: `{ "url": "assets/hero.jpg", "alt": { "nl": "…" } }`.
 - `menus[]`: `{ "id", "url": "assets/lunch.pdf", "uploadedAt": "2026-11-03", "name": {…}, "description": {…} }`.
+- `src/templates/<template>/translations.json` lists the `fields` and `labels` each template uses, with
+  example copy. The site never shows that copy. `npm run translations:status` lists what is missing.
+- The site can't tell when a translation is outdated. When a text changes, update its translations too.
 - `logoUrl`, `socials` (`instagram` as `@handle` or a URL, `facebook`), `seo.title`, `seo.description`,
   `galleryOn`, `vouchersOn`, `edited`.
 
@@ -61,8 +69,7 @@ Exactly what the CMS stores (`defaultContent()` in `src/lib/content.ts` creates 
 - **Absolute URLs** (`https://…`) are used as-is, without optimization. Prefer committing the file:
   menu PDFs are only shown inline (on desktop, instead of the link) when they are in `site/assets`. External ones, and
   all menus on phones and tablets, are only linked.
-- Upload originals of at least 1600 px wide for hero photos. Keep file names stable: translations of
-  alt texts are keyed by the `url` value.
+- Upload originals of at least 1600 px wide for hero photos.
 
 The live preview gets the same data from the TalloRes API, with absolute CDN URLs for the assets. See
 [preview.md](preview.md).
@@ -81,6 +88,5 @@ There is no scheduled rebuild: past closures drop off the page and the JSON-LD a
 
 ## What TalloRes must not do
 
-- Write or delete `site/translations.json`.
 - Commit anything outside `site/`. Code changes go through pull requests.
 - Rely on fields that aren't in the schema: unknown fields are ignored.

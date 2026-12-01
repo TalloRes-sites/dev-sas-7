@@ -15,6 +15,8 @@ describe('content rules', () => {
     expect(text(c, 'reserveTitle', 'nl')).toBe('Reserveer een tafel');
     expect(c.languages).toEqual(['nl']);
     expect(c.edited).toEqual([]);
+    expect(c.labels.reserve).toEqual({ nl: 'Reserveren', fr: 'Réserver', en: 'Book' });
+    expect(c.labels.days?.fr).toHaveLength(7);
   });
 
   it('clips at the field limit and marks the field as edited', () => {
@@ -44,6 +46,8 @@ describe('content rules', () => {
     const r = removeLanguage(c, 'fr');
     expect(r.languages).toEqual(['nl']);
     expect(r.fields.tagline.fr).toBeUndefined();
+    expect(r.labels.reserve).toEqual({ nl: 'Reserveren', en: 'Book' });
+    expect(r.labels.days?.fr).toBeUndefined();
     expect(removeLanguage(c, 'nl')).toBe(c);
   });
 

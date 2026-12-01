@@ -1,7 +1,7 @@
 // Data for the live preview. The TalloRes API returns everything site/ holds in a restaurant repo
 // (contract: docs/preview.md). No Workers imports here, so the unit tests can use this file.
 import { z } from 'zod';
-import { applyTranslations, contentSchema, mapAssetUrls, restaurantSchema, translationsSchema, type Translations } from '../../src/lib/site-model';
+import { contentSchema, restaurantSchema } from '../../src/lib/site-model';
 import type { RestaurantData, SiteContent } from '../../src/lib/types';
 
 /** An error the visitor and the app may see. Never put API responses or tokens in `message`. */
@@ -15,7 +15,6 @@ export interface PreviewData {
   restaurant: RestaurantData;
   /** The saved draft, with absolute asset URLs. */
   content: SiteContent;
-  translations: Translations;
   /** Asset folder of the restaurant on the CDN, ending in "/". In its repo these files are in site/assets/. */
   assetBase: string;
 }
@@ -23,7 +22,6 @@ export interface PreviewData {
 const responseSchema = z.object({
   restaurant: restaurantSchema,
   content: contentSchema,
-  translations: translationsSchema.prefault({}),
   assetBase: z.url({ protocol: /^https?$/ }).refine((u) => u.endsWith('/') && !/[?#]/.test(u), 'assetBase must end with / and have no query or hash'),
 });
 
@@ -127,15 +125,4 @@ export async function readDraft(req: Request): Promise<SiteContent> {
   const parsed = contentSchema.safeParse(body?.content);
   if (!parsed.success) throw new PreviewError(422, 'The draft is not valid', issueList(parsed.error));
   return parsed.data as SiteContent;
-}
-
-// ---------- content ----------
-
-/**
- * Content ready to render. The API has absolute asset URLs, but translations.json knows photos by their
- * path in the repo ("assets/<name>"). So: to repo paths, merge the translations, and back to CDN URLs.
- */
-export function buildContent({ translations, assetBase }: Pick<PreviewData, 'translations' | 'assetBase'>, content: SiteContent): SiteContent {
-  const repo = mapAssetUrls(content, (u) => (u.startsWith(assetBase) ? `assets/${u.slice(assetBase.length)}` : u));
-  return mapAssetUrls(applyTranslations(repo, translations).content, (u) => (u.startsWith('assets/') ? assetBase + u.slice('assets/'.length) : u));
 }

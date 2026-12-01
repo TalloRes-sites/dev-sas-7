@@ -1,8 +1,7 @@
-// Lists texts that still need a translation (missing) or need a new one because the main-language
-// text changed (stale). Used by the translator agent; see .claude/agents/translator.md.
+// Lists the texts that site/content.json does not have in every published language.
 //
 //   npm run translations:status            human-readable report
-//   npm run translations:status -- --json  machine-readable list (path, lang, source, sourceHash, limit)
+//   npm run translations:status -- --json  machine-readable list (path, lang, source, limit)
 //
 // Exit code 0 always: this is a report, `npm run verify -- --strict` is the gate.
 import { loadSite } from '../src/lib/site-data';
@@ -13,12 +12,10 @@ if (process.argv.includes('--json')) {
 } else if (!issues.length) {
   console.log(`All texts are translated for ${content.languages.join(', ')}.`);
 } else {
-  const missing = issues.filter((i) => i.kind === 'missing').length;
-  const stale = issues.length - missing;
   console.log(`Main language: ${content.languages[0]}. Published: ${content.languages.join(', ')}.`);
-  console.log(`${missing} missing, ${stale} stale. Write them to site/translations.json with "source": <sourceHash>.\n`);
+  console.log(`${issues.length} missing. Add them to content.json in TalloRes.\n`);
   for (const i of issues) {
-    console.log(`[${i.kind}] ${i.lang}  ${i.path}${i.limit ? `  (max ${i.limit})` : ''}  source=${i.sourceHash}`);
+    console.log(`[missing] ${i.lang}  ${i.path}${i.limit ? `  (max ${i.limit})` : ''}`);
     console.log(`         ${JSON.stringify(i.source)}`);
   }
 }

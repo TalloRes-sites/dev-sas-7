@@ -8,8 +8,8 @@ it changes anything, and the **tester** agent checks changes against it.
 These are enforced by tests (`tests/render.test.ts`) and `scripts/verify-dist.ts`. Don't weaken a
 test to make a change pass.
 
-1. **Every visible text has a source**: a content field (`site/content.json`), a TalloRes value
-   (`site/restaurant.json`), a fixed label (`src/lib/labels.ts`) or the privacy text
+1. **Every visible text has a source**: a content field or label (`site/content.json`, with default
+   labels in `src/lib/labels.ts`), a TalloRes value (`site/restaurant.json`) or the privacy text
    (`src/lib/privacy.ts`). No hard-coded copy in templates.
 2. **Field limits** in `FIELD_LIMITS` (`src/lib/catalog.ts`) hold for every language. Layouts must
    survive the maximum length.
@@ -28,8 +28,8 @@ test to make a change pass.
 10. **Escaping**: render restaurant input with `{expr}` only. Never use `set:html` on data from
     `site/`. The only exception is JSON-LD, which escapes `<` (see `Head.astro`).
 11. **Data ownership**: TalloRes writes `site/restaurant.json`, `site/content.json` and
-    `site/assets/`. Code never edits them; the next TalloRes push would overwrite the change.
-    Agents may only write `site/translations.json`.
+    `site/assets/`. Code never edits them; the next TalloRes push would overwrite the change. Agents
+    don't write anything in `site/`.
 12. **All five templates keep working**, including the ones this restaurant doesn't use. Run
     `npm run templates:check`.
 

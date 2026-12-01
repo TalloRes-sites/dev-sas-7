@@ -90,7 +90,7 @@ const redirects = read('_redirects');
 if (redirects && !redirects.includes(`/${c.languages[0]}/`)) fail('_redirects: / does not redirect to the main language');
 
 for (const i of issues) {
-  const m = `translation ${i.kind}: ${i.lang} ${i.path} (run npm run translations:status)`;
+  const m = `translation missing: ${i.lang} ${i.path} (run npm run translations:status)`;
   (strict ? errors : warnings).push(m);
 }
 

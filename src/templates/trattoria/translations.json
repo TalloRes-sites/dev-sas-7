@@ -1,0 +1,190 @@
+{
+  "fields": {
+    "overline": {
+      "nl": "Italiaanse keuken",
+      "en": "Italian cuisine",
+      "fr": "Cuisine italienne"
+    },
+    "tagline": {
+      "nl": "Italiaans genieten, samen aan tafel",
+      "en": "Italian food, made for sharing",
+      "fr": "Le plaisir de l'Italie, à partager"
+    },
+    "aboutLabel": {
+      "nl": "De familie",
+      "en": "The family",
+      "fr": "La famille"
+    },
+    "aboutTitle": {
+      "nl": "Welkom",
+      "en": "Welcome",
+      "fr": "Bienvenue"
+    },
+    "aboutText": {
+      "nl": "Samen eten, lachen en nog even blijven zitten: zo hebben we het graag. Schuif aan en geniet van de Italiaanse keuken.",
+      "en": "Eating together, laughing and staying a little longer: that is how we like it. Take a seat and enjoy Italian cooking.",
+      "fr": "Manger ensemble, rire et rester encore un peu : c'est comme ça qu'on aime recevoir. Installez-vous et savourez la cuisine italienne."
+    },
+    "chef": {
+      "nl": "Ons team",
+      "en": "Our team",
+      "fr": "Notre équipe"
+    },
+    "menuTitle": {
+      "nl": "De kaart",
+      "en": "The menu",
+      "fr": "La carte"
+    },
+    "reserveTitle": {
+      "nl": "Reserveer een tafel",
+      "en": "Book a table",
+      "fr": "Réservez une table"
+    },
+    "reserveIntro": {
+      "nl": "Kies je dag en uur, je krijgt meteen een bevestiging.",
+      "en": "Pick a day and time, you get a confirmation straight away.",
+      "fr": "Choisissez le jour et l'heure, vous recevez tout de suite une confirmation."
+    },
+    "hoursTitle": {
+      "nl": "Openingsuren",
+      "en": "Opening hours",
+      "fr": "Heures d'ouverture"
+    },
+    "locationTitle": {
+      "nl": "Waar vind je ons",
+      "en": "Where to find us",
+      "fr": "Où nous trouver"
+    },
+    "vouchersTitle": {
+      "nl": "Iets te vieren? Geef een avond cadeau",
+      "en": "Looking for a gift? Give an evening",
+      "fr": "Une idée cadeau ? Offrez une soirée"
+    }
+  },
+  "labels": {
+    "navAbout": {
+      "nl": "Over ons",
+      "en": "About",
+      "fr": "À propos"
+    },
+    "navMenu": {
+      "nl": "Menukaart",
+      "en": "Menu",
+      "fr": "La carte"
+    },
+    "navInfo": {
+      "nl": "Info",
+      "en": "Info",
+      "fr": "Infos"
+    },
+    "reserve": {
+      "nl": "Reserveren",
+      "en": "Book",
+      "fr": "Réserver"
+    },
+    "reserveTable": {
+      "nl": "Reserveer een tafel",
+      "en": "Book a table",
+      "fr": "Réserver une table"
+    },
+    "buyVoucher": {
+      "nl": "Cadeaubon kopen",
+      "en": "Buy a gift voucher",
+      "fr": "Acheter un bon cadeau"
+    },
+    "closed": {
+      "nl": "Gesloten",
+      "en": "Closed",
+      "fr": "Fermé"
+    },
+    "closedOn": {
+      "nl": "Gesloten op",
+      "en": "Closed on",
+      "fr": "Fermé le"
+    },
+    "and": {
+      "nl": "en",
+      "en": "and",
+      "fr": "et"
+    },
+    "route": {
+      "nl": "Route plannen",
+      "en": "Directions",
+      "fr": "Itinéraire"
+    },
+    "showMap": {
+      "nl": "Kaart tonen",
+      "en": "Show map",
+      "fr": "Afficher la carte"
+    },
+    "mapNote": {
+      "nl": "De kaart laadt pas na een klik, zonder cookies",
+      "en": "The map only loads after a click, without cookies",
+      "fr": "La carte ne se charge qu’après un clic, sans cookies"
+    },
+    "viewMenu": {
+      "nl": "Bekijk de kaart (PDF)",
+      "en": "View the menu (PDF)",
+      "fr": "Voir la carte (PDF)"
+    },
+    "updatedOn": {
+      "nl": "Bijgewerkt op",
+      "en": "Updated on",
+      "fr": "Mis à jour le"
+    },
+    "privacy": {
+      "nl": "Privacybeleid",
+      "en": "Privacy policy",
+      "fr": "Politique de confidentialité"
+    },
+    "madeBy": {
+      "nl": "Website door TalloRes",
+      "en": "Website by TalloRes",
+      "fr": "Site web par TalloRes"
+    },
+    "groupLine": {
+      "nl": "Meer dan {n} personen? Bel ons op {phone}.",
+      "en": "More than {n} people? Call us on {phone}.",
+      "fr": "Plus de {n} personnes ? Appelez-nous au {phone}."
+    },
+    "days": {
+      "nl": [
+        "Maandag",
+        "Dinsdag",
+        "Woensdag",
+        "Donderdag",
+        "Vrijdag",
+        "Zaterdag",
+        "Zondag"
+      ],
+      "en": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "fr": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi",
+        "Samedi",
+        "Dimanche"
+      ]
+    },
+    "chooseLanguage": {
+      "nl": "Taal kiezen",
+      "en": "Choose language",
+      "fr": "Choisir la langue"
+    },
+    "close": {
+      "nl": "Sluiten",
+      "en": "Close",
+      "fr": "Fermer"
+    }
+  }
+}

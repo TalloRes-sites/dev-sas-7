@@ -1,0 +1,200 @@
+{
+  "fields": {
+    "overline": {
+      "nl": "Koffie · Lunch · Brunch",
+      "en": "Coffee · Lunch · Brunch",
+      "fr": "Café · Lunch · Brunch"
+    },
+    "tagline": {
+      "nl": "Even tijd voor iets lekkers",
+      "en": "Time for something good",
+      "fr": "Le temps d’une pause gourmande"
+    },
+    "aboutTitle": {
+      "nl": "Een plek om even te blijven",
+      "en": "A place to stay a while",
+      "fr": "Un endroit où prendre son temps"
+    },
+    "aboutText": {
+      "nl": "Kom langs voor koffie, lunch of brunch. Alleen of met vrienden, je bent altijd welkom.",
+      "en": "Drop in for coffee, lunch or brunch. On your own or with friends, you are always welcome.",
+      "fr": "Passez prendre un café, un lunch ou un brunch. Seul ou entre amis, vous êtes toujours les bienvenus."
+    },
+    "chef": {
+      "nl": "Ons team",
+      "en": "Our team",
+      "fr": "Notre équipe"
+    },
+    "menuTitle": {
+      "nl": "Wat we schenken en bakken",
+      "en": "What we pour and bake",
+      "fr": "Ce que nous servons"
+    },
+    "reserveTitle": {
+      "nl": "Kom brunchen",
+      "en": "Come for brunch",
+      "fr": "Venez bruncher"
+    },
+    "reserveIntro": {
+      "nl": "Reserveer je plek. Voor gewoon een koffie hoef je niet te reserveren.",
+      "en": "Book your spot. For just a coffee, no need to book.",
+      "fr": "Réservez votre place. Pour un simple café, pas besoin de réserver."
+    },
+    "hoursTitle": {
+      "nl": "Openingsuren",
+      "en": "Opening hours",
+      "fr": "Heures d'ouverture"
+    },
+    "locationTitle": {
+      "nl": "Langskomen",
+      "en": "Visit us",
+      "fr": "Passez nous voir"
+    },
+    "vouchersTitle": {
+      "nl": "Trakteer iemand.",
+      "en": "Treat someone.",
+      "fr": "Faites plaisir."
+    }
+  },
+  "labels": {
+    "navAbout": {
+      "nl": "Over ons",
+      "en": "About",
+      "fr": "À propos"
+    },
+    "navMenu": {
+      "nl": "Menukaart",
+      "en": "Menu",
+      "fr": "La carte"
+    },
+    "navInfo": {
+      "nl": "Info",
+      "en": "Info",
+      "fr": "Infos"
+    },
+    "reserve": {
+      "nl": "Reserveren",
+      "en": "Book",
+      "fr": "Réserver"
+    },
+    "reserveTable": {
+      "nl": "Reserveer een tafel",
+      "en": "Book a table",
+      "fr": "Réserver une table"
+    },
+    "buyVoucher": {
+      "nl": "Cadeaubon kopen",
+      "en": "Buy a gift voucher",
+      "fr": "Acheter un bon cadeau"
+    },
+    "today": {
+      "nl": "Vandaag",
+      "en": "Today",
+      "fr": "Aujourd'hui"
+    },
+    "todayClosed": {
+      "nl": "Vandaag gesloten",
+      "en": "Closed today",
+      "fr": "Fermé aujourd'hui"
+    },
+    "openUntil": {
+      "nl": "Open tot",
+      "en": "Open until",
+      "fr": "Ouvert jusqu'à"
+    },
+    "allHours": {
+      "nl": "Alle uren",
+      "en": "All hours",
+      "fr": "Tous les horaires"
+    },
+    "closed": {
+      "nl": "Gesloten",
+      "en": "Closed",
+      "fr": "Fermé"
+    },
+    "closedOn": {
+      "nl": "Gesloten op",
+      "en": "Closed on",
+      "fr": "Fermé le"
+    },
+    "and": {
+      "nl": "en",
+      "en": "and",
+      "fr": "et"
+    },
+    "route": {
+      "nl": "Route plannen",
+      "en": "Directions",
+      "fr": "Itinéraire"
+    },
+    "showMap": {
+      "nl": "Kaart tonen",
+      "en": "Show map",
+      "fr": "Afficher la carte"
+    },
+    "mapNote": {
+      "nl": "De kaart laadt pas na een klik, zonder cookies",
+      "en": "The map only loads after a click, without cookies",
+      "fr": "La carte ne se charge qu’après un clic, sans cookies"
+    },
+    "updatedOn": {
+      "nl": "Bijgewerkt op",
+      "en": "Updated on",
+      "fr": "Mis à jour le"
+    },
+    "privacy": {
+      "nl": "Privacybeleid",
+      "en": "Privacy policy",
+      "fr": "Politique de confidentialité"
+    },
+    "madeBy": {
+      "nl": "Website door TalloRes",
+      "en": "Website by TalloRes",
+      "fr": "Site web par TalloRes"
+    },
+    "groupLine": {
+      "nl": "Meer dan {n} personen? Bel ons op {phone}.",
+      "en": "More than {n} people? Call us on {phone}.",
+      "fr": "Plus de {n} personnes ? Appelez-nous au {phone}."
+    },
+    "days": {
+      "nl": [
+        "Maandag",
+        "Dinsdag",
+        "Woensdag",
+        "Donderdag",
+        "Vrijdag",
+        "Zaterdag",
+        "Zondag"
+      ],
+      "en": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "fr": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi",
+        "Samedi",
+        "Dimanche"
+      ]
+    },
+    "chooseLanguage": {
+      "nl": "Taal kiezen",
+      "en": "Choose language",
+      "fr": "Choisir la langue"
+    },
+    "close": {
+      "nl": "Sluiten",
+      "en": "Close",
+      "fr": "Fermer"
+    }
+  }
+}

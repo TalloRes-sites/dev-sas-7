@@ -1,6 +1,9 @@
-import type { Lang } from './types';
+import type { Lang, SiteLabels } from './types';
 
-/** Fixed template labels, translated by TalloRes (not editable by the restaurant). Unknown languages fall back to English. */
+/**
+ * Fixed template labels. The site shows `labels` from content.json. The texts below are the defaults for a new
+ * site, and the fallback for missing labels. Languages without defaults fall back to English.
+ */
 export interface Labels {
   navAbout: string; navMenu: string; navInfo: string; navContact: string;
   reserve: string; reserveTable: string; buyVoucher: string;
@@ -55,4 +58,20 @@ const EN: Labels = {
 const ALL: Partial<Record<Lang, Labels>> = { nl: NL, fr: FR, en: EN };
 
 /** TODO(TalloRes): add de, es, it, ... through the shared translation files. */
-export const labels = (lang: Lang): Labels => ALL[lang] ?? EN;
+const defaults = (lang: Lang): Labels => ALL[lang] ?? EN;
+
+export const LABEL_KEYS = Object.keys(NL) as (keyof Labels)[];
+
+/** `labels` for a new site: every label, in every language we ship. */
+export const defaultLabels = (): SiteLabels => Object.fromEntries(LABEL_KEYS.map((k) =>
+  [k, Object.fromEntries(Object.entries(ALL).map(([l, v]) => [l, v[k]]))]));
+
+/** Whether a label has text. `days` needs all seven. */
+export const hasLabel = (own: SiteLabels, key: keyof Labels, lang: Lang): boolean => {
+  const v: string | string[] | undefined = own[key]?.[lang];
+  return Array.isArray(v) ? v.every((s) => s.trim()) : !!v?.trim();
+};
+
+/** Labels in a language: from content.json, or else the default. */
+export const labels = (lang: Lang, own: SiteLabels): Labels => Object.fromEntries(LABEL_KEYS.map((k) =>
+  [k, hasLabel(own, k, lang) ? own[k]![lang] : defaults(lang)[k]])) as unknown as Labels;

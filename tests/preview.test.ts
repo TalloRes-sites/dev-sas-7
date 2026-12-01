@@ -1,18 +1,16 @@
 // Live preview: API calls, cache, drafts, and the URLs that differ from the live site.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { previewCtx } from '../preview/lib/ctx';
-import { buildContent, CACHE_MAX, CACHE_MS, checkDraftType, clearCache, fetchPreview, MAX_DRAFT_BYTES, PreviewError, readDraft, type PreviewData } from '../preview/lib/data';
-import { sourceHash, translationsSchema } from '../src/lib/site-model';
+import { CACHE_MAX, CACHE_MS, checkDraftType, clearCache, fetchPreview, MAX_DRAFT_BYTES, PreviewError, readDraft, type PreviewData } from '../preview/lib/data';
 import { DEMO_RESTAURANT as R, demoContent } from './fixtures';
 
 const assetBase = 'https://cdn.example.com/websites/r1/';
 
 function previewData(): PreviewData {
   const content = demoContent();
-  content.heroPhoto = { url: `${assetBase}hero.webp`, alt: { nl: 'Zaal' } };
+  content.heroPhoto = { url: `${assetBase}hero.webp`, alt: { nl: 'Zaal', en: 'Dining room' } };
   content.menus[0].url = `${assetBase}menu.pdf`;
-  const translations = translationsSchema.parse({ photos: { 'assets/hero.webp': { en: { text: 'Dining room', source: sourceHash('Zaal') } } } });
-  return { restaurant: R, content, translations, assetBase };
+  return { restaurant: R, content, assetBase };
 }
 
 const ok = (body: unknown = previewData()) => Response.json(body);
@@ -65,12 +63,9 @@ describe('fetchPreview', () => {
     }
   });
 
-  it('missing or empty translations are fine', async () => {
-    const { translations: _, ...rest } = previewData();
-    for (const body of [rest, { ...rest, translations: {} }]) {
-      const data = await fetchPreview('r1', 't', { apiUrl, fetch: async () => ok(body) });
-      expect(data.translations.fields).toEqual({});
-    }
+  it('ignores translations from an API that still sends them', async () => {
+    const body = { ...previewData(), translations: { fields: { tagline: { en: 'Not used' } } } };
+    expect(await fetchPreview('r1', 't', { apiUrl, fetch: async () => ok(body) })).not.toHaveProperty('translations');
   });
 
   describe('cache', () => {
@@ -144,12 +139,20 @@ describe('drafts', () => {
 });
 
 describe('content and URLs', () => {
-  it('finds alt-text translations for CDN photos, and keeps the CDN URLs', () => {
-    const data = previewData();
-    const c = buildContent(data, data.content);
+  it('keeps the CDN URLs and texts, and adds the required languages', () => {
+    const { c } = previewCtx('r1', previewData(), 'en');
     expect(c.heroPhoto).toEqual({ url: `${assetBase}hero.webp`, alt: { nl: 'Zaal', en: 'Dining room' } });
-    expect(c.menus.map((m) => m.url)).toEqual([`${assetBase}menu.pdf`, ...data.content.menus.slice(1).map((m) => m.url)]);
+    expect(c.menus[0].url).toBe(`${assetBase}menu.pdf`);
     expect(c.languages).toEqual(['nl', 'en', 'fr']);
+  });
+
+  it('uses the labels from the saved content or the draft', async () => {
+    const data = previewData();
+    data.content.labels.reserve = { nl: 'Boek', en: 'Reserve now' };
+    expect(previewCtx('r1', data, 'en').L.reserve).toBe('Reserve now');
+    const draft = { ...data.content, labels: { reserve: { en: 'From draft' } } };
+    const req = new Request('https://x.test/', { method: 'POST', body: JSON.stringify({ content: draft }) });
+    expect(previewCtx('r1', data, 'en', await readDraft(req)).L.reserve).toBe('From draft');
   });
 
   it('language links stay in the preview of this restaurant', () => {

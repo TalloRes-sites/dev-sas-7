@@ -1,6 +1,8 @@
 // Data model for TalloRes Websites.
 // RestaurantData comes from TalloRes (read-only on the site). SiteContent is what the restaurant edits.
 
+import type { Labels } from './labels';
+
 export type Lang = 'nl' | 'fr' | 'en' | 'de' | 'es' | 'it' | 'pt' | 'pl' | 'tr' | 'zh' | 'ja' | 'ar';
 export type TemplateId = 'klassiek' | 'minimal' | 'bold' | 'trattoria' | 'cafe';
 
@@ -15,6 +17,9 @@ export type FieldKey =
   | 'reserveTitle' | 'reserveIntro'
   | 'vouchersTitle' | 'vouchersText'
   | 'practicalTitle' | 'hoursTitle' | 'locationTitle' | 'contactTitle';
+
+/** Fixed labels per language, like `fields`. `days` has seven texts per language, starting with Monday. */
+export type SiteLabels = { [K in keyof Labels]?: Partial<Record<Lang, Labels[K]>> };
 
 export interface Photo {
   url: string;
@@ -38,6 +43,8 @@ export interface SiteContent {
   /** languages[0] is the main language. At least one entry. */
   languages: Lang[];
   fields: Record<FieldKey, Localized>;
+  /** Missing or empty labels use the text in labels.ts. */
+  labels: SiteLabels;
   /** Fields the restaurant changed. Untouched fields follow the template defaults on a template switch. */
   edited: FieldKey[];
   logoUrl?: string;

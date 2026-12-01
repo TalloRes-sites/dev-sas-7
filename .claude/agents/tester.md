@@ -31,7 +31,7 @@ particular:
 - **No new requests on page load**: no external scripts, fonts, analytics or embeds. The map is
   click-to-load.
 - **No edits** to `site/restaurant.json` or `site/content.json`. TalloRes owns them.
-- **New visible text** has nl, fr and en, through a field, a label or a translation.
+- **New visible text** has nl, fr and en, through a field or a label.
 - **Mobile**: the booking bar and the language picker still work.
 
 ## Tests
@@ -39,7 +39,7 @@ particular:
 - `tests/render.test.ts` renders every template through the Astro Container API across
   photos/no photos, short/long names and 1/3 languages. Add a case there when a change introduces
   a new variant.
-- `tests/site-data.test.ts` covers the data contract and the translations overlay.
+- `tests/site-data.test.ts` covers the data contract and missing translations.
 - `tests/e2e/smoke.spec.ts` covers browser behaviour. External requests are blocked there; keep it
   that way.
 - Never weaken an assertion to make a change pass. If a test is wrong, explain why before you

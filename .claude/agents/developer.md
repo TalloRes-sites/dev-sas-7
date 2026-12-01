@@ -19,7 +19,7 @@ comes from the TalloRes app, and a GitHub Action deploys the result to a Cloudfl
 ## How the code fits together
 
 - `site/` is the data contract. `restaurant.json` and `content.json` come from TalloRes; **never edit
-  them**. `translations.json` belongs to the translator agent.
+  them**. All texts, labels and translations are in `content.json`.
 - `src/lib/site-data.ts` validates and merges the data. `src/lib/ctx.ts` (`buildCtx`) turns it into
   the view model every template uses. Strings in the view model are raw: Astro escapes `{expr}`.
 - `src/templates/<id>/Site.astro` holds one template. Only the template named in `content.json` is
@@ -32,8 +32,9 @@ comes from the TalloRes app, and a GitHub Action deploys the result to a Cloudfl
 - Photos from `site/assets` go through `Img.astro` (astro:assets, WebP and srcset). Always use it
   for photos.
 - New visible text needs a source: a new `FieldKey` (types, `FIELD_LIMITS`, `TEMPLATES[id].fields`,
-  defaults in `catalog.ts`, plus the matching change in the TalloRes CMS, so flag it) or a label in
-  `labels.ts` for nl, fr and en.
+  defaults in `catalog.ts`, plus the matching change in the TalloRes CMS, so flag it) or a label:
+  its default in `labels.ts` for nl, fr and en, plus `labels` in the TalloRes CMS, so flag that too. Also add
+  it to `src/templates/<id>/translations.json` for every template that uses it.
 
 ## When you're done
 

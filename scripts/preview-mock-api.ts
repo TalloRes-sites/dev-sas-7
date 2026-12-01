@@ -18,7 +18,7 @@ const PREVIEW = 'http://localhost:4322';
 const TOKENS = ['test-token', 'new-token'];
 const MIME: Record<string, string> = { '.pdf': 'application/pdf', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif' };
 
-const { restaurant, source, translations, dir } = loadSite();
+const { restaurant, source, dir } = loadSite();
 const assets = join(dir, 'assets') + sep;
 const assetBase = `http://localhost:${PORT}/cdn/websites/demo/`;
 
@@ -26,7 +26,7 @@ function previewData(template: TemplateId = source.template) {
   const palette = TEMPLATES[template].palettes.some((p) => p.name === source.palette) ? source.palette : TEMPLATES[template].palettes[0].name;
   // The API stores absolute URLs.
   const content = mapAssetUrls({ ...source, template, palette }, (u) => u.replace(/^assets\//, assetBase));
-  return { restaurant, content, translations, assetBase };
+  return { restaurant, content, assetBase };
 }
 
 function json(res: ServerResponse, status: number, body: unknown) {

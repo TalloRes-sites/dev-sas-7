@@ -1,0 +1,220 @@
+{
+  "fields": {
+    "overline": {
+      "nl": "Brasserie · Bistro",
+      "en": "Brasserie · Bistro",
+      "fr": "Brasserie · Bistro"
+    },
+    "tagline": {
+      "nl": "Lekker eten in een warme sfeer",
+      "en": "Good food in a warm atmosphere",
+      "fr": "Bien manger dans une ambiance chaleureuse"
+    },
+    "aboutLabel": {
+      "nl": "Over ons",
+      "en": "About us",
+      "fr": "À propos"
+    },
+    "aboutTitle": {
+      "nl": "Welkom aan tafel",
+      "en": "Welcome to our table",
+      "fr": "Bienvenue à notre table"
+    },
+    "aboutText": {
+      "nl": "Bij ons draait alles om lekker eten en goed gezelschap. Schuif aan, neem je tijd en geniet.",
+      "en": "For us, it is all about good food and good company. Take a seat, take your time and enjoy.",
+      "fr": "Chez nous, tout tourne autour de la bonne cuisine et de la convivialité. Installez-vous, prenez votre temps et savourez."
+    },
+    "chef": {
+      "nl": "Ons team",
+      "en": "Our team",
+      "fr": "Notre équipe"
+    },
+    "menuLabel": {
+      "nl": "Eten en drinken",
+      "en": "Food and drinks",
+      "fr": "À table"
+    },
+    "menuTitle": {
+      "nl": "Menukaart",
+      "en": "Menu",
+      "fr": "La carte"
+    },
+    "reserveTitle": {
+      "nl": "Reserveer een tafel",
+      "en": "Book a table",
+      "fr": "Réservez une table"
+    },
+    "reserveIntro": {
+      "nl": "Kies je dag en uur, je krijgt meteen een bevestiging.",
+      "en": "Pick a day and time, you get a confirmation straight away.",
+      "fr": "Choisissez le jour et l'heure, vous recevez tout de suite une confirmation."
+    },
+    "vouchersTitle": {
+      "nl": "Geef een avond bij ons cadeau",
+      "en": "Give an evening with us",
+      "fr": "Offrez une soirée chez nous"
+    },
+    "vouchersText": {
+      "nl": "Cadeaubonnen, meteen in de mailbox.",
+      "en": "Gift vouchers, straight to the inbox.",
+      "fr": "Bons cadeaux, directement par e-mail."
+    },
+    "practicalTitle": {
+      "nl": "Praktisch",
+      "en": "Practical",
+      "fr": "Infos pratiques"
+    },
+    "hoursTitle": {
+      "nl": "Openingsuren",
+      "en": "Opening hours",
+      "fr": "Heures d'ouverture"
+    },
+    "locationTitle": {
+      "nl": "Adres en contact",
+      "en": "Address and contact",
+      "fr": "Adresse et contact"
+    }
+  },
+  "labels": {
+    "navAbout": {
+      "nl": "Over ons",
+      "en": "About",
+      "fr": "À propos"
+    },
+    "navMenu": {
+      "nl": "Menukaart",
+      "en": "Menu",
+      "fr": "La carte"
+    },
+    "navInfo": {
+      "nl": "Info",
+      "en": "Info",
+      "fr": "Infos"
+    },
+    "navContact": {
+      "nl": "Contact",
+      "en": "Contact",
+      "fr": "Contact"
+    },
+    "reserve": {
+      "nl": "Reserveren",
+      "en": "Book",
+      "fr": "Réserver"
+    },
+    "reserveTable": {
+      "nl": "Reserveer een tafel",
+      "en": "Book a table",
+      "fr": "Réserver une table"
+    },
+    "buyVoucher": {
+      "nl": "Cadeaubon kopen",
+      "en": "Buy a gift voucher",
+      "fr": "Acheter un bon cadeau"
+    },
+    "todayOpen": {
+      "nl": "Vandaag open",
+      "en": "Open today",
+      "fr": "Ouvert aujourd'hui"
+    },
+    "todayClosed": {
+      "nl": "Vandaag gesloten",
+      "en": "Closed today",
+      "fr": "Fermé aujourd'hui"
+    },
+    "closed": {
+      "nl": "Gesloten",
+      "en": "Closed",
+      "fr": "Fermé"
+    },
+    "closedOn": {
+      "nl": "Gesloten op",
+      "en": "Closed on",
+      "fr": "Fermé le"
+    },
+    "and": {
+      "nl": "en",
+      "en": "and",
+      "fr": "et"
+    },
+    "route": {
+      "nl": "Route plannen",
+      "en": "Directions",
+      "fr": "Itinéraire"
+    },
+    "showMap": {
+      "nl": "Kaart tonen",
+      "en": "Show map",
+      "fr": "Afficher la carte"
+    },
+    "mapNote": {
+      "nl": "De kaart laadt pas na een klik, zonder cookies",
+      "en": "The map only loads after a click, without cookies",
+      "fr": "La carte ne se charge qu’après un clic, sans cookies"
+    },
+    "viewMenu": {
+      "nl": "Bekijk de kaart (PDF)",
+      "en": "View the menu (PDF)",
+      "fr": "Voir la carte (PDF)"
+    },
+    "updatedOn": {
+      "nl": "Bijgewerkt op",
+      "en": "Updated on",
+      "fr": "Mis à jour le"
+    },
+    "privacy": {
+      "nl": "Privacybeleid",
+      "en": "Privacy policy",
+      "fr": "Politique de confidentialité"
+    },
+    "madeBy": {
+      "nl": "Website door TalloRes",
+      "en": "Website by TalloRes",
+      "fr": "Site web par TalloRes"
+    },
+    "groupLine": {
+      "nl": "Meer dan {n} personen? Bel ons op {phone}.",
+      "en": "More than {n} people? Call us on {phone}.",
+      "fr": "Plus de {n} personnes ? Appelez-nous au {phone}."
+    },
+    "days": {
+      "nl": [
+        "Maandag",
+        "Dinsdag",
+        "Woensdag",
+        "Donderdag",
+        "Vrijdag",
+        "Zaterdag",
+        "Zondag"
+      ],
+      "en": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "fr": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi",
+        "Samedi",
+        "Dimanche"
+      ]
+    },
+    "chooseLanguage": {
+      "nl": "Taal kiezen",
+      "en": "Choose language",
+      "fr": "Choisir la langue"
+    },
+    "close": {
+      "nl": "Sluiten",
+      "en": "Close",
+      "fr": "Fermer"
+    }
+  }
+}

@@ -17,7 +17,7 @@ Edit:  app     postMessage(draft)                → iframe
 ```
 
 - The Worker calls the API, not the browser: Astro components only render on the server.
-- A draft only replaces `content`. Restaurant data, translations and `assetBase` always come from the API.
+- A draft only replaces `content`. Restaurant data and `assetBase` always come from the API.
 - The Worker stores nothing. It keeps API data in memory for 30 seconds, per restaurant and token, and
   uses it only to render drafts. Page loads always get fresh data. So a token that has expired can still
   render drafts for up to 30 seconds.
@@ -46,17 +46,15 @@ user login, but the token must be valid for **this** restaurant.
 ```jsonc
 {
   "restaurant": { },    // RestaurantData, same JSON as GET …/website/restaurant-data
-  "content": { },       // saved SiteContent, same JSON as GET …/website/content (absolute asset URLs)
-  "translations": { },  // site/translations.json from main in the restaurant's repo
+  "content": { },       // saved SiteContent with all translations and labels, same JSON as GET …/website/content (absolute asset URLs)
   "assetBase": "https://<cdn>/websites/{id}/"
 }
 ```
 
-- `translations`: cache this in the API. Return `{}` if the repo or the file doesn't exist. **Never return
-  the template's demo translations**: a new repo contains them until its first TalloRes commit.
+- Translations and labels come from `content`, for saved content and for drafts. Other properties, such as
+  the former `translations`, are ignored.
 - `assetBase`: the restaurant's folder on the CDN. It must end with `/` and match the start of the asset URLs
-  in `content`. The Worker uses it to turn those URLs into `assets/<name>`, which is how `translations.json`
-  identifies photos. Without a match, photos lose their translated alt texts and menu PDFs aren't shown inline.
+  in `content`. Without a match, menu PDFs aren't shown inline.
 - The CDN must allow PDFs in an iframe on the preview domain (no `X-Frame-Options`, no blocking
   `frame-ancestors`).
 - Status: `200`, `401`/`403` for the token, `404` for an unknown restaurant or no content. The Worker turns

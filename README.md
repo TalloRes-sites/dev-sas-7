@@ -21,7 +21,7 @@ minutes. Past closing days disappear the next time the site is rebuilt.
 | Design (template) and colours (palette) | TalloRes app, website editor |
 | Languages of the site | TalloRes app, website editor |
 | Name, address, phone, opening hours, closing days, vouchers | TalloRes app, restaurant settings |
-| Translations into other languages | `site/translations.json` (see [Translations](#translations)) |
+| Translations and fixed labels | TalloRes app (see [Translations](#translations)) |
 | Anything else (layout, extra sections, …) | Code changes in this repository (see [Customizing](#customizing-the-site)) |
 
 **Don't edit `site/restaurant.json`, `site/content.json` or `site/assets/` by hand.** TalloRes
@@ -48,9 +48,9 @@ Your texts are written in your main language. The site always also appears in Du
 French, and any other language you picked. Missing translations fall back to the main language,
 so the site never shows empty text.
 
-Translations live in `site/translations.json`, the only file in `site/` you (or an agent) may edit.
-The easiest way to fill it is the **translator** agent in Claude Code (see below). Text you change
-later in TalloRes is marked as outdated, and the translator updates it on its next run.
+All translations and labels come from TalloRes, in `site/content.json`. The **translator** agent in
+Claude Code (see below) can suggest missing translations for you to enter in TalloRes. When you change
+a text, change its translations too: the site can't tell that they are outdated.
 
 To see what is missing:
 
@@ -84,12 +84,12 @@ example "add a section about our terrace below the menus". The agents know the r
 | `developer` | Change the design or add features, following [docs/constraints.md](docs/constraints.md) |
 | `tester` | Check a change for problems before it goes online (run it after every change) |
 | `marketeer` | Improve how the site is found on Google and by AI assistants |
-| `translator` | Fill in missing translations in `site/translations.json` |
+| `translator` | Suggest missing translations, to enter in TalloRes |
 
 ### Rules for every change
 
 [docs/constraints.md](docs/constraints.md) lists the rules every change must follow, such as: all
-text comes from TalloRes or the translations, no cookies or trackers, the site must work without
+text comes from TalloRes, no cookies or trackers, the site must work without
 photos, and all five templates must keep working (so you can switch design later).
 
 ### Agents and rules are maintained by TalloRes
@@ -109,10 +109,10 @@ file too.
 
 | Path | Contents |
 |---|---|
-| `site/` | Your data from TalloRes, plus `translations.json` |
+| `site/` | Your data from TalloRes |
 | `src/templates/<name>/` | The five designs |
 | `src/components/` | Shared parts: header, map, booking widget, mobile booking bar, privacy page |
-| `src/lib/labels.ts` | Fixed labels such as "Book a table", in every language |
+| `src/lib/labels.ts` | Default labels such as "Book a table", used when `content.json` has none |
 | `src/lib/catalog.ts` | Templates, colour palettes and field limits |
 | `docs/designs/` | Screenshots of each design |
 

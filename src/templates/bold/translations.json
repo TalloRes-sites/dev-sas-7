@@ -1,0 +1,190 @@
+{
+  "fields": {
+    "overline": {
+      "nl": "Burgers · Street food",
+      "en": "Burgers · Street food",
+      "fr": "Burgers · Street food"
+    },
+    "tagline": {
+      "nl": "Grote smaak, zonder poespas",
+      "en": "Big flavour, no fuss",
+      "fr": "Du goût, sans chichis"
+    },
+    "menuTitle": {
+      "nl": "De kaart",
+      "en": "The menu",
+      "fr": "La carte"
+    },
+    "aboutTitle": {
+      "nl": "Kom zoals je bent",
+      "en": "Come as you are",
+      "fr": "Venez comme vous êtes"
+    },
+    "aboutText": {
+      "nl": "Goed eten hoeft niet ingewikkeld te zijn. Breng je vrienden en je honger mee, wij doen de rest.",
+      "en": "Good food does not have to be complicated. Bring your friends and your appetite, we will do the rest.",
+      "fr": "Bien manger n'a pas besoin d'être compliqué. Venez avec vos amis et votre appétit, on s'occupe du reste."
+    },
+    "chef": {
+      "nl": "Ons team",
+      "en": "Our team",
+      "fr": "Notre équipe"
+    },
+    "reserveTitle": {
+      "nl": "Tafel nodig?",
+      "en": "Need a table?",
+      "fr": "Besoin d'une table ?"
+    },
+    "reserveIntro": {
+      "nl": "Reserveer hieronder. Walk-ins zijn welkom zolang er plek is.",
+      "en": "Book below. Walk-ins are welcome while there is room.",
+      "fr": "Réservez ci-dessous. Sans réservation, bienvenue tant qu’il y a de la place."
+    },
+    "hoursTitle": {
+      "nl": "Open",
+      "en": "Open",
+      "fr": "Ouvert"
+    },
+    "locationTitle": {
+      "nl": "Waar",
+      "en": "Where",
+      "fr": "Où"
+    },
+    "contactTitle": {
+      "nl": "Bel of volg",
+      "en": "Call or follow",
+      "fr": "Appelez ou suivez"
+    },
+    "vouchersTitle": {
+      "nl": "Cadeau doen?",
+      "en": "Treat someone?",
+      "fr": "Un cadeau ?"
+    }
+  },
+  "labels": {
+    "navAbout": {
+      "nl": "Over ons",
+      "en": "About",
+      "fr": "À propos"
+    },
+    "navMenu": {
+      "nl": "Menukaart",
+      "en": "Menu",
+      "fr": "La carte"
+    },
+    "navInfo": {
+      "nl": "Info",
+      "en": "Info",
+      "fr": "Infos"
+    },
+    "reserve": {
+      "nl": "Reserveren",
+      "en": "Book",
+      "fr": "Réserver"
+    },
+    "reserveTable": {
+      "nl": "Reserveer een tafel",
+      "en": "Book a table",
+      "fr": "Réserver une table"
+    },
+    "buyVoucher": {
+      "nl": "Cadeaubon kopen",
+      "en": "Buy a gift voucher",
+      "fr": "Acheter un bon cadeau"
+    },
+    "closed": {
+      "nl": "Gesloten",
+      "en": "Closed",
+      "fr": "Fermé"
+    },
+    "closedOn": {
+      "nl": "Gesloten op",
+      "en": "Closed on",
+      "fr": "Fermé le"
+    },
+    "and": {
+      "nl": "en",
+      "en": "and",
+      "fr": "et"
+    },
+    "route": {
+      "nl": "Route plannen",
+      "en": "Directions",
+      "fr": "Itinéraire"
+    },
+    "showMap": {
+      "nl": "Kaart tonen",
+      "en": "Show map",
+      "fr": "Afficher la carte"
+    },
+    "mapNote": {
+      "nl": "De kaart laadt pas na een klik, zonder cookies",
+      "en": "The map only loads after a click, without cookies",
+      "fr": "La carte ne se charge qu’après un clic, sans cookies"
+    },
+    "updatedOn": {
+      "nl": "Bijgewerkt op",
+      "en": "Updated on",
+      "fr": "Mis à jour le"
+    },
+    "pdf": {
+      "nl": "PDF",
+      "en": "PDF",
+      "fr": "PDF"
+    },
+    "privacy": {
+      "nl": "Privacybeleid",
+      "en": "Privacy policy",
+      "fr": "Politique de confidentialité"
+    },
+    "madeBy": {
+      "nl": "Website door TalloRes",
+      "en": "Website by TalloRes",
+      "fr": "Site web par TalloRes"
+    },
+    "groupLine": {
+      "nl": "Meer dan {n} personen? Bel ons op {phone}.",
+      "en": "More than {n} people? Call us on {phone}.",
+      "fr": "Plus de {n} personnes ? Appelez-nous au {phone}."
+    },
+    "days": {
+      "nl": [
+        "Maandag",
+        "Dinsdag",
+        "Woensdag",
+        "Donderdag",
+        "Vrijdag",
+        "Zaterdag",
+        "Zondag"
+      ],
+      "en": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "fr": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi",
+        "Samedi",
+        "Dimanche"
+      ]
+    },
+    "chooseLanguage": {
+      "nl": "Taal kiezen",
+      "en": "Choose language",
+      "fr": "Choisir la langue"
+    },
+    "close": {
+      "nl": "Sluiten",
+      "en": "Close",
+      "fr": "Fermer"
+    }
+  }
+}

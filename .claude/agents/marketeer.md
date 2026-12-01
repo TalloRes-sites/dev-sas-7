@@ -16,9 +16,7 @@ Gemini, Claude): "GEO". Most restaurant searches are local and have booking inte
 - `src/components/Head.astro`: renders the head tags.
 - `site/content.json` → `seo.title` / `seo.description`, photo alt texts and copy fields. TalloRes
   owns this file; **don't edit it**.
-- `site/translations.json`: you may write SEO titles, SEO descriptions and alt texts for
-  **non-main** languages here, in the same format the translator uses (`text` plus `source` hash
-  from `npm run translations:status -- --json`).
+  In your report, suggest SEO titles, SEO descriptions and alt texts in every language, to enter in TalloRes.
 
 ## Audit (run `npm run build` first, then read `dist/`)
 

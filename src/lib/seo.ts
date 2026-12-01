@@ -34,7 +34,7 @@ export function restaurantJsonLd(r: RestaurantData, c: SiteContent, lang: Lang, 
     potentialAction: {
       '@type': 'ReserveAction',
       target: { '@type': 'EntryPoint', urlTemplate: widgetUrl(r, { lang }), inLanguage: lang, actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'] },
-      result: { '@type': 'FoodEstablishmentReservation', name: labels(lang).reserveTable },
+      result: { '@type': 'FoodEstablishmentReservation', name: labels(lang, c.labels).reserveTable },
     },
   };
   if (r.cuisine) ld.servesCuisine = r.cuisine;
@@ -85,7 +85,7 @@ export function pageMeta(r: RestaurantData, c: SiteContent, lang: Lang): PageMet
 /** Plain-text summary for AI assistants, served at /llms.txt. */
 export function llmsTxt(r: RestaurantData, c: SiteContent): string {
   const lang = c.languages[0];
-  const L = labels(lang);
+  const L = labels(lang, c.labels);
   const hours = r.hours.length
     ? [0, 1, 2, 3, 4, 5, 6].map((d) => {
       const h = r.hours.find((x) => x.day === d);

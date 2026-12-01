@@ -5,6 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { TEMPLATE_ORDER } from '../src/lib/catalog';
 import { addLanguage, setField } from '../src/lib/content';
 import { buildCtx } from '../src/lib/ctx';
+import { llmsTxt } from '../src/lib/seo';
 import type { Lang, RestaurantData, SiteContent, TemplateId } from '../src/lib/types';
 import Bold from '../src/templates/bold/Site.astro';
 import Cafe from '../src/templates/cafe/Site.astro';
@@ -42,6 +43,17 @@ describe.each(TEMPLATE_ORDER)('template %s', (id) => {
     expect(html).toContain('Meer dan 10 personen? Bel ons op 015 00 00 00.');
     expect(html).toContain('href="privacy/"');
     expect(count(html, /<h1[ >]/g)).toBe(1);
+  });
+
+  it('labels come from content.json, in the page and the JSON-LD; missing and empty ones have a default', async () => {
+    const c = demoContent(id);
+    c.labels = { reserveTable: { nl: 'Boek <nu>' }, buyVoucher: { nl: ' ' }, days: { nl: ['Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za', 'Zondagje'] } };
+    const html = await render(c);
+    expect(html).toContain('Boek &lt;nu&gt;');
+    expect(html).toContain('"name":"Boek \\u003cnu>"');
+    expect(html).toContain('Zondagje');
+    expect(html).toContain('Cadeaubon kopen');
+    expect(html).toContain('Privacybeleid');
   });
 
   it('without photos: a finished page with no images', async () => {
@@ -135,4 +147,10 @@ it('JSON-LD cannot break out of its script tag', async () => {
   expect(JSON.parse(ld).description).toBe('</script><script>alert(1)</script>');
   // In a quoted attribute "<" is plain text for the HTML parser, so Astro does not escape it there.
   expect(html).toContain('<meta name="description" content="</script><script>alert(1)</script>">');
+});
+
+it('llms.txt uses the labels from content.json', () => {
+  const c = demoContent();
+  c.labels.closed = { nl: 'Dicht' };
+  expect(llmsTxt(R, c)).toContain('Maandag: Dicht');
 });

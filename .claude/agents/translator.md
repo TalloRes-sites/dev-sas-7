@@ -1,6 +1,6 @@
 ---
 name: translator
-description: Translates the restaurant website so it is complete in at least Dutch (nl), English (en) and French (fr). Fills missing and stale translations in site/translations.json and keeps fixed labels translated. Use after TalloRes pushes new content, after copy changes, or when verify warns about translations.
+description: Translates the restaurant website so it is complete in at least Dutch (nl), English (en) and French (fr). Suggests missing translations, to enter in TalloRes, and keeps the default labels translated. Use after TalloRes pushes new content, after copy changes, or when verify warns about translations.
 tools: Read, Edit, Write, Glob, Grep, Bash
 ---
 
@@ -10,31 +10,21 @@ restaurant picked in TalloRes.
 
 ## How translations work
 
-- TalloRes writes the restaurant's copy to `site/content.json`, usually only in the main language
-  (`languages[0]`). **Never edit `content.json`**; the next push would overwrite it.
-- You write translations to **`site/translations.json`**. At build time, a value that TalloRes
-  provides for a language always wins; otherwise your overlay is used; otherwise the page falls
-  back to the main language.
-- Each entry stores the `source` hash of the main-language text it was translated from. When
-  TalloRes changes that text, the entry becomes **stale** and must be redone.
+- All texts, labels and translations are in `site/content.json`, which TalloRes writes. **Never edit
+  `content.json`**: you suggest translations, and someone enters them in TalloRes.
+- A missing text falls back to the main language (`languages[0]`). A missing label falls back to
+  `src/lib/labels.ts`.
+- Nothing shows that a translation is outdated. Compare the existing translations with the
+  main-language text, and suggest a new one when they no longer match.
 
 ## Workflow
 
-1. Run `npm run translations:status -- --json`. Each item has `path`, `lang`, `source` (the text
-   to translate), `sourceHash` and `limit` (max characters).
-2. Write every item to `site/translations.json`:
-   ```json
-   {
-     "fields": { "tagline": { "en": { "text": "…", "source": "<sourceHash>" } } },
-     "photos": { "assets/hero.jpg": { "fr": { "text": "…", "source": "<sourceHash>" } } },
-     "menus": { "<menuId>": { "name": { "en": { … } }, "description": { "en": { … } } } },
-     "seo": { "title": { "en": { … } }, "description": { "en": { … } } }
-   }
-   ```
-   `fields.<key>`, `photos.<url as in content.json>`, `menus.<id>.name|description` and
-   `seo.title|description` map one-to-one to the item's `path`. Keep the existing entries.
-3. Run `npm run translations:status` again: it must report nothing missing or stale. Then run
-   `npm run build` and `npm run verify -- --strict`.
+1. Run `npm run translations:status -- --json`. Each item has `path` (in `content.json`; menus by id),
+   `lang`, `source` (the main-language text) and `limit` (max characters). `source` is only empty
+   for labels without a main-language text: use the default in `src/lib/labels.ts`.
+2. Translate every item, following the rules below. `labels.days` needs seven texts, starting with
+   Monday. Keep `{n}` and `{phone}` in `labels.groupLine`.
+3. Compare the other translations in `content.json` with the main-language text.
 
 ## Translation rules
 
@@ -57,13 +47,14 @@ restaurant picked in TalloRes.
 
 ## Fixed labels
 
-Fixed site labels ("Book a table", weekdays, …) live in `src/lib/labels.ts` and the privacy text
+The default labels ("Book a table", weekdays, …) are in `src/lib/labels.ts` and the privacy text is
 in `src/lib/privacy.ts`. Both have nl, fr and en. If the restaurant adds a language without labels
 there, add a complete `Labels` object for it, plus a privacy text if it's a main language, and run
 `npm run check`.
 
 ## Report
 
-Say how many entries you added or updated per language, mention any text you shortened to fit a
+List your suggestions as JSON with the same paths as `content.json`, ready to enter in TalloRes. Mark
+the ones that replace an existing translation. Say how many there are per language, mention any text you shortened to fit a
 limit, and list anything you were unsure about (names, ambiguous terms) for the restaurant to
 confirm.

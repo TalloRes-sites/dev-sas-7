@@ -21,16 +21,16 @@ This repository is the **template**. Every restaurant gets its own repository, c
 2. **Set the repo variable** `CF_WORKER_NAME` = `site-<restaurant-slug>` (lowercase, a–z, 0–9,
    dashes). This becomes the Worker name; the Worker is created on the first deploy.
 3. **Commit the data**: `site/restaurant.json`, `site/content.json` and `site/assets/**`. This
-   replaces the demo restaurant. Delete the demo `site/translations.json` in the same commit; it
-   belongs to the demo restaurant. See [data-contract.md](data-contract.md).
+   replaces the demo restaurant. See [data-contract.md](data-contract.md).
 4. The push runs **Deploy**: checks, build, verify, `wrangler deploy`. Every push to
    `main` updates the Worker `<CF_WORKER_NAME>`. The site is then on
    `https://<CF_WORKER_NAME>.<account-subdomain>.workers.dev`.
 5. **Domain**: in Cloudflare, go to **Workers → the Worker → Settings → Domains & Routes** and add
    the subdomain (e.g. `lindeboom.tallores.site`) or the restaurant's own domain as a Custom
    Domain. Cloudflare issues SSL. Set `siteUrl` in `restaurant.json` to the final URL.
-6. **Translations**: open the repo in Claude Code and run the **translator** agent, then the
-   **marketeer** agent. Commit `site/translations.json` through a pull request.
+6. **Translations**: `content.json` must have every text and label in nl, en and fr, plus any other
+   language of the site. `npm run translations:status` lists what is missing. The **translator** agent
+   can suggest translations; enter them in TalloRes. Then run the **marketeer** agent.
 
 ## Afterwards
 

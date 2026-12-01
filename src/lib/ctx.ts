@@ -36,7 +36,7 @@ const longestWord = (s: string) => Math.max(...s.split(/\s+/).map((w) => w.lengt
 const fmtTime = (ranges: [string, string][], sep: string) => ranges.map(([a, b]) => `${a}–${b}`).join(sep);
 
 export function buildCtx(r: RestaurantData, c: SiteContent, lang: Lang, today = new Date()): Ctx {
-  const L = labels(lang);
+  const L = labels(lang, c.labels);
   const pal = getPalette(c.template, c.palette);
   const name = r.name.trim();
   const [s1, s2] = TEMPLATES[c.template].nameSteps;

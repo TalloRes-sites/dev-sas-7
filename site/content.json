@@ -1,6 +1,6 @@
 {
-  "template": "bold",
-  "palette": "Mosterd",
+  "template": "klassiek",
+  "palette": "Bordeaux",
   "languages": [
     "nl",
     "en"
@@ -26,24 +26,24 @@
       "en": "Food and drinks"
     },
     "menuTitle": {
-      "nl": "De kaart",
+      "nl": "Menukaart",
       "fr": "La carte",
-      "en": "The menu"
+      "en": "Menu"
     },
     "reserveTitle": {
-      "nl": "Tafel nodig?",
-      "fr": "Besoin d'une table ?",
-      "en": "Need a table?"
+      "nl": "Reserveer een tafel",
+      "fr": "Réservez une table",
+      "en": "Book a table"
     },
     "reserveIntro": {
-      "nl": "Reserveer hieronder. Walk-ins zijn welkom zolang er plek is.",
-      "fr": "Réservez ci-dessous. Sans réservation, bienvenue tant qu’il y a de la place.",
-      "en": "Book below. Walk-ins are welcome while there is room."
+      "nl": "Kies je dag en uur, je krijgt meteen een bevestiging.",
+      "fr": "Choisissez le jour et l'heure, vous recevez tout de suite une confirmation.",
+      "en": "Pick a day and time, you get a confirmation straight away."
     },
     "vouchersTitle": {
-      "nl": "Cadeau doen?",
-      "fr": "Un cadeau ?",
-      "en": "Treat someone?"
+      "nl": "Geef een avond bij ons cadeau",
+      "fr": "Offrez une soirée chez nous",
+      "en": "Give an evening with us"
     },
     "vouchersText": {
       "nl": "Cadeaubonnen, meteen in de mailbox.",
@@ -56,19 +56,19 @@
       "en": "Practical"
     },
     "hoursTitle": {
-      "nl": "Open",
-      "fr": "Ouvert",
-      "en": "Open"
+      "nl": "Openingsuren",
+      "fr": "Heures d'ouverture",
+      "en": "Opening hours"
     },
     "locationTitle": {
-      "nl": "Waar",
-      "fr": "Où",
-      "en": "Where"
+      "nl": "Adres en contact",
+      "fr": "Adresse et contact",
+      "en": "Address and contact"
     },
     "contactTitle": {
-      "nl": "Bel of volg",
-      "fr": "Appelez ou suivez",
-      "en": "Call or follow"
+      "nl": "Contact",
+      "fr": "Contact",
+      "en": "Contact"
     }
   },
   "edited": [

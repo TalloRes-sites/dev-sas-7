@@ -1,5 +1,6 @@
 import { FIELD_LIMITS, TEMPLATES, templateDefault, PHOTO_ALT_LIMIT } from './catalog';
-import type { FieldKey, Lang, Localized, Photo, RestaurantData, SiteContent, TemplateId } from './types';
+import { defaultLabels } from './labels';
+import type { FieldKey, Lang, Localized, Photo, RestaurantData, SiteContent, SiteLabels, TemplateId } from './types';
 
 const ALL_FIELDS = Object.keys(FIELD_LIMITS) as FieldKey[];
 
@@ -14,6 +15,7 @@ export function defaultContent(r: RestaurantData, template: TemplateId = 'klassi
     palette: TEMPLATES[template].palettes[0].name,
     languages: [mainLang],
     fields,
+    labels: defaultLabels(),
     edited: [],
     gallery: [],
     galleryOn: true,
@@ -74,12 +76,13 @@ export function addLanguage(c: SiteContent, lang: Lang): SiteContent {
 /** Remove a language and all its texts. The main language cannot be removed. */
 export function removeLanguage(c: SiteContent, lang: Lang): SiteContent {
   if (lang === c.languages[0] || !c.languages.includes(lang)) return c;
-  const strip = (v: Localized): Localized => { const { [lang]: _gone, ...rest } = v; return rest; };
+  const strip = <T>(v: Partial<Record<Lang, T>>): Partial<Record<Lang, T>> => { const { [lang]: _gone, ...rest } = v; return rest as Partial<Record<Lang, T>>; };
   const stripPhoto = (p?: Photo) => (p ? { ...p, alt: strip(p.alt) } : p);
   return {
     ...c,
     languages: c.languages.filter((l) => l !== lang),
     fields: Object.fromEntries(Object.entries(c.fields).map(([k, v]) => [k, strip(v)])) as Record<FieldKey, Localized>,
+    labels: Object.fromEntries(Object.entries(c.labels).map(([k, v]) => [k, strip<string | string[]>(v)])) as SiteLabels,
     heroPhoto: stripPhoto(c.heroPhoto),
     aboutPhoto: stripPhoto(c.aboutPhoto),
     gallery: c.gallery.map((p) => stripPhoto(p)!),

@@ -1,0 +1,185 @@
+{
+  "fields": {
+    "overline": {
+      "nl": "Fine dining",
+      "en": "Fine dining",
+      "fr": "Cuisine gastronomique"
+    },
+    "tagline": {
+      "nl": "Een avond om te proeven",
+      "en": "An evening to savour",
+      "fr": "Une soirée à savourer"
+    },
+    "aboutLabel": {
+      "nl": "Over ons",
+      "en": "About us",
+      "fr": "À propos"
+    },
+    "aboutText": {
+      "nl": "Smaak, rust en aandacht voor elk detail. Wij nemen je graag mee, gerecht na gerecht.",
+      "en": "Flavour, calm and attention to every detail. Let us guide you, course by course.",
+      "fr": "Du goût, du calme et le souci du détail. Laissez-vous guider, plat après plat."
+    },
+    "chef": {
+      "nl": "Ons team",
+      "en": "Our team",
+      "fr": "Notre équipe"
+    },
+    "menuTitle": {
+      "nl": "Menu",
+      "en": "Menu",
+      "fr": "Menu"
+    },
+    "reserveTitle": {
+      "nl": "Reserveren",
+      "en": "Book",
+      "fr": "Réserver"
+    },
+    "hoursTitle": {
+      "nl": "Openingsuren",
+      "en": "Opening hours",
+      "fr": "Heures d'ouverture"
+    },
+    "locationTitle": {
+      "nl": "Adres",
+      "en": "Address",
+      "fr": "Adresse"
+    },
+    "contactTitle": {
+      "nl": "Contact",
+      "en": "Contact",
+      "fr": "Contact"
+    },
+    "vouchersTitle": {
+      "nl": "Schenk een avond aan tafel.",
+      "en": "Give an evening at our table.",
+      "fr": "Offrez une soirée à table."
+    }
+  },
+  "labels": {
+    "navAbout": {
+      "nl": "Over ons",
+      "en": "About",
+      "fr": "À propos"
+    },
+    "navMenu": {
+      "nl": "Menukaart",
+      "en": "Menu",
+      "fr": "La carte"
+    },
+    "navInfo": {
+      "nl": "Info",
+      "en": "Info",
+      "fr": "Infos"
+    },
+    "reserve": {
+      "nl": "Reserveren",
+      "en": "Book",
+      "fr": "Réserver"
+    },
+    "reserveTable": {
+      "nl": "Reserveer een tafel",
+      "en": "Book a table",
+      "fr": "Réserver une table"
+    },
+    "buyVoucher": {
+      "nl": "Cadeaubon kopen",
+      "en": "Buy a gift voucher",
+      "fr": "Acheter un bon cadeau"
+    },
+    "closed": {
+      "nl": "Gesloten",
+      "en": "Closed",
+      "fr": "Fermé"
+    },
+    "closedOn": {
+      "nl": "Gesloten op",
+      "en": "Closed on",
+      "fr": "Fermé le"
+    },
+    "and": {
+      "nl": "en",
+      "en": "and",
+      "fr": "et"
+    },
+    "route": {
+      "nl": "Route plannen",
+      "en": "Directions",
+      "fr": "Itinéraire"
+    },
+    "showMap": {
+      "nl": "Kaart tonen",
+      "en": "Show map",
+      "fr": "Afficher la carte"
+    },
+    "mapNote": {
+      "nl": "De kaart laadt pas na een klik, zonder cookies",
+      "en": "The map only loads after a click, without cookies",
+      "fr": "La carte ne se charge qu’après un clic, sans cookies"
+    },
+    "updatedOn": {
+      "nl": "Bijgewerkt op",
+      "en": "Updated on",
+      "fr": "Mis à jour le"
+    },
+    "pdf": {
+      "nl": "PDF",
+      "en": "PDF",
+      "fr": "PDF"
+    },
+    "privacy": {
+      "nl": "Privacybeleid",
+      "en": "Privacy policy",
+      "fr": "Politique de confidentialité"
+    },
+    "madeBy": {
+      "nl": "Website door TalloRes",
+      "en": "Website by TalloRes",
+      "fr": "Site web par TalloRes"
+    },
+    "groupLine": {
+      "nl": "Meer dan {n} personen? Bel ons op {phone}.",
+      "en": "More than {n} people? Call us on {phone}.",
+      "fr": "Plus de {n} personnes ? Appelez-nous au {phone}."
+    },
+    "days": {
+      "nl": [
+        "Maandag",
+        "Dinsdag",
+        "Woensdag",
+        "Donderdag",
+        "Vrijdag",
+        "Zaterdag",
+        "Zondag"
+      ],
+      "en": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "fr": [
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi",
+        "Samedi",
+        "Dimanche"
+      ]
+    },
+    "chooseLanguage": {
+      "nl": "Taal kiezen",
+      "en": "Choose language",
+      "fr": "Choisir la langue"
+    },
+    "close": {
+      "nl": "Sluiten",
+      "en": "Close",
+      "fr": "Fermer"
+    }
+  }
+}

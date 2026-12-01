@@ -21,7 +21,7 @@ npm run build                        # dist/
 npm run verify [-- --strict]         # checks dist/; --strict also fails on missing translations
 npm run templates:check [-- --screens] [ids…]   # build + verify site/ data with every template → .tmp/templates/
 npm run e2e                          # Playwright smoke tests (needs a build; npx playwright install chromium once)
-npm run translations:status [-- --json]
+npm run translations:status [-- --json]   # texts and labels missing in content.json
 npm run preview-site:mock            # live preview: mock TalloRes API + app, http://localhost:8788/
 npm run preview-site:dev             # live preview itself, http://localhost:4322 (needs the mock API)
 npm run preview-site:build           # dist-preview/; then npm run preview-site:e2e (browser tests, demo data only)
@@ -37,12 +37,12 @@ Point any command at other data with `SITE_DIR=<dir>` (used by `templates:check`
   **Never edit them in code or by an agent**; the next TalloRes push overwrites them (the edits are
   denied in `.claude/settings.json`).
 - `assets/`: photos and PDFs, referenced by relative paths (`assets/hero.jpg`).
-- `translations.json` is the only file in `site/` that agents write.
+- `content.json` holds all texts, in every language, including `labels`. Agents write nothing in `site/`.
 
-**Flow**: `src/lib/site-data.ts` `loadSite()` (schemas, overlay and asset URLs are in `site-model.ts`, which must
-not use `node:fs`) validates with zod → merges the translations overlay
-(TalloRes value > overlay > main-language fallback; a `source` hash marks stale entries) → adds the
-required languages nl/en/fr → resolves `assets/…` to `/assets/…`. Then `src/lib/ctx.ts`
+**Flow**: `src/lib/site-data.ts` `loadSite()` (schemas, languages and asset URLs are in `site-model.ts`, which must
+not use `node:fs`) validates with zod → adds the required languages nl/en/fr → lists missing translations
+(`missingTranslations()`; a missing text falls back to the main language, a missing label to `labels.ts`) →
+resolves `assets/…` to `/assets/…`. Then `src/lib/ctx.ts`
 `buildCtx()` makes the view model `x` that every template receives. Pages
 (`src/pages/[lang]/index.astro`, `[lang]/privacy/`) render one language each. Endpoints generate
 `sitemap.xml`, `robots.txt` and `llms.txt`. The `astro.config.mjs` integration copies `site/assets`
@@ -58,6 +58,10 @@ container queries (`@container site (max-width:720px)`). They render inside `Doc
 base CSS, page script). Shared pieces are in `src/components/`. Photos always go through `Img.astro`
 (astro:assets for `site/assets` files). The page script (`SITE_SCRIPT` in `src/lib/page.ts`) handles
 "today" hours, click-to-load map, widget resize messages and the mobile booking dialog.
+
+**Template translations** (`src/templates/<id>/translations.json`, loaded by `src/lib/template-translations.ts`):
+the keys decide which fields and labels `content.json` needs; the texts are examples and never shown. `fields`
+must match `t('…')` in `Site.astro` and `TEMPLATES[id].fields`; `labels` must match `labels.ts`.
 
 **Logic ported unchanged from the hand-off** (`src/lib/types.ts`, `catalog.ts`, `content.ts`,
 `labels.ts`, `seo.ts`, `widget.ts`) mirrors the TalloRes CMS. Keep it in sync with the TalloRes app
@@ -85,7 +89,7 @@ changing templates. The project-specific section is still to be filled in.
 - **developer**: changes to the site. Follows `docs/constraints.md`.
 - **tester**: runs every check, reviews the diff, adds tests. Run it after every change.
 - **marketeer**: SEO/GEO audit (`src/lib/seo.ts`, `Head.astro`, `dist/` output).
-- **translator**: fills `site/translations.json` from `npm run translations:status`.
+- **translator**: suggests the translations that `npm run translations:status` lists, to enter in TalloRes.
 
 ## CI/CD
 
