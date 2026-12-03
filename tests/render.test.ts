@@ -104,26 +104,12 @@ describe.each(TEMPLATE_ORDER)('template %s', (id) => {
     expect(html).toContain('A &amp; B &lt;b&gt;');
   });
 
-  it('menu PDFs: local files are embedded after a browser check, external URLs only linked', async () => {
+  it('menu PDFs are links, never embedded', async () => {
     const c = demoContent(id);
     c.menus[0].url = '/assets/a-la-carte.pdf';
-    c.menus[1].url = '//example.com/lunch.pdf';
     const html = await render(c);
     for (const m of c.menus) expect(html).toContain(`href="${m.url}"`);
-    expect(count(html, /<iframe[^>]+data-pdf=/g)).toBe(1);
-    expect(html).toMatch(/data-pdf="\/assets\/a-la-carte\.pdf#toolbar=0&(amp;|#38;)?navpanes=0&(amp;|#38;)?view=FitH"/);
-    // Only the embedded menu's link is hidden by the page script.
-    expect(count(html, /<a [^>]*data-pdf-link/g)).toBe(1);
-    expect(html).toMatch(/<a href="\/assets\/a-la-carte\.pdf" data-pdf-link/);
-    expect(count(html, /<div data-menu-links/g)).toBe(1);
-    expect(html).toMatch(/<div class="pdfs" data-pdfs[^>]* hidden/);
-    expect(html).not.toMatch(/<iframe[^>]+\ssrc="[^"]*\.pdf/);
-  });
-
-  it('only external menu PDFs, or none: no embedded PDFs', async () => {
-    const c = demoContent(id);
-    expect(await render(c)).not.toContain('<iframe data-pdf');
-    expect(await render({ ...c, menus: [] })).not.toContain('<iframe data-pdf');
+    expect(html).not.toMatch(/<iframe[^>]+\.pdf/);
   });
 
   it('no cookies or trackers: the map loads only after a click', async () => {

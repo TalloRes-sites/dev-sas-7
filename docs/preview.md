@@ -54,9 +54,7 @@ user login, but the token must be valid for **this** restaurant.
 - Translations and labels come from `content`, for saved content and for drafts. Other properties, such as
   the former `translations`, are ignored.
 - `assetBase`: the restaurant's folder on the CDN. It must end with `/` and match the start of the asset URLs
-  in `content`. Without a match, menu PDFs aren't shown inline.
-- The CDN must allow PDFs in an iframe on the preview domain (no `X-Frame-Options`, no blocking
-  `frame-ancestors`).
+  in `content`.
 - Status: `200`, `401`/`403` for the token, `404` for an unknown restaurant or no content. The Worker turns
   every other status (including redirects), and data that doesn't match the schema, into a `502`. It also
   stops waiting for the API after 10 seconds.
@@ -181,7 +179,7 @@ The Worker can be deployed before the API endpoints exist. Until then, previews 
 | Config | `astro.preview.config.mjs`, `wrangler.preview.jsonc` |
 | Pages and headers | `preview/pages/`, `preview/middleware.ts` |
 | API call, cache, draft checks, asset URLs | `preview/lib/data.ts` |
-| View model (language links, inline PDFs) | `preview/lib/ctx.ts` |
+| View model (language links) | `preview/lib/ctx.ts` |
 | Requests and errors | `preview/lib/request.ts` |
 | Browser script (messages, updating the page) | `preview/lib/live.ts`, `preview/components/Live.astro` |
 | Data contract, shared with the live sites | `src/lib/site-model.ts` |

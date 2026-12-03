@@ -66,9 +66,7 @@ Exactly what the CMS stores (`defaultContent()` in `src/lib/content.ts` creates 
 - **Relative paths** (`assets/hero.jpg`) refer to `site/assets/hero.jpg`. Photos are optimized at
   build time (WebP, 480/960/1600 px srcset), and all files are also published unchanged under
   `/assets/` (menu PDFs, `og:image`).
-- **Absolute URLs** (`https://…`) are used as-is, without optimization. Prefer committing the file:
-  menu PDFs are only shown inline (on desktop, instead of the link) when they are in `site/assets`. External ones, and
-  all menus on phones and tablets, are only linked.
+- **Absolute URLs** (`https://…`) are used as-is, without optimization. Prefer committing the file.
 - Upload originals of at least 1600 px wide for hero photos.
 
 The live preview gets the same data from the TalloRes API, with absolute CDN URLs for the assets. See

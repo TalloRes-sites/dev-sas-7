@@ -164,9 +164,6 @@ describe('content and URLs', () => {
     ]);
   });
 
-  it("shows the restaurant's own PDFs inline, other PDFs stay links", () => {
-    expect(previewCtx('r1', previewData(), 'nl').menus.map((m) => m.embed)).toEqual([true, false, false]);
-  });
 
   it('a draft replaces the saved content, including its languages', () => {
     const data = previewData();

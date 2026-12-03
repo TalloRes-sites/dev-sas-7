@@ -11,7 +11,6 @@ import Img from '../../components/Img.astro';
 import LangLinks from '../../components/LangLinks.astro';
 import LangPicker from '../../components/LangPicker.astro';
 import MapBox from '../../components/MapBox.astro';
-import MenuPdfs from '../../components/MenuPdfs.astro';
 import MobileBar from '../../components/MobileBar.astro';
 import WidgetFrame from '../../components/WidgetFrame.astro';
 import type { Ctx } from '../../lib/ctx';
@@ -93,14 +92,13 @@ const navLink = `color:${c.text};text-decoration:none`;
       <section id="menu" style={`background:${c.surface}`}>
         <div style="max-width:1120px;margin:0 auto;padding:clamp(64px,9cqi,104px) 24px;display:flex;flex-direction:column;align-items:center;gap:36px;text-align:center">
           <div style="display:flex;flex-direction:column;gap:10px;align-items:center">{t('menuLabel') && <p class="k-over" style={`color:${c.accentText}`}>{t('menuLabel')}</p>}<h2 class="k-h2">{t('menuTitle')}</h2></div>
-          <div data-menu-links style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:100%">
+          <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:100%">
             {x.menus.map((m) => (
-              <a href={m.url} data-pdf-link={m.embed ? '' : undefined} style={`flex:1 1 240px;max-width:340px;background:${c.card};border:1px solid ${c.line};padding:28px 24px;display:flex;flex-direction:column;align-items:center;gap:8px;color:${c.text};text-decoration:none`}>
+              <a href={m.url} style={`flex:1 1 240px;max-width:340px;background:${c.card};border:1px solid ${c.line};padding:28px 24px;display:flex;flex-direction:column;align-items:center;gap:8px;color:${c.text};text-decoration:none`}>
                 <span style="font-family:'Playfair Display',serif;font-size:26px">{m.name}</span><span style={`font-size:14px;color:${c.muted}`}>{m.note}</span><span style={`margin-top:8px;font-size:15px;font-weight:600;color:${c.accentText};text-decoration:underline`}>{L.viewMenu}</span>
               </a>
             ))}
           </div>
-          <MenuPdfs x={x} noteStyle={`font-size:14px;color:${c.muted}`} headingStyle="font-family:'Playfair Display',serif;font-weight:500;font-size:30px" frameStyle={`border:1px solid ${c.line};background:${c.card}`} />
         </div>
       </section>
     )}

@@ -59,8 +59,21 @@
       "nl": "Sas7 Vanuit de lucht"
     }
   },
-  "gallery": [],
-  "galleryOn": false,
+  "gallery": [
+    {
+      "url": "assets/1d95d42696db00fb.webp",
+      "alt": {
+        "nl": "suggesties"
+      }
+    },
+    {
+      "url": "assets/539946068d28c6b7.webp",
+      "alt": {
+        "nl": "Kabeljauw"
+      }
+    }
+  ],
+  "galleryOn": true,
   "vouchersOn": true,
   "menus": [
     {

@@ -27,7 +27,7 @@ function updateLinks() {
 /** Set in the browser (page script, visitor), so the server HTML must not reset it. */
 function keepAttribute(attr: string, el: Element) {
   return (attr === 'style' && el.matches('iframe[data-widget]'))
-    || (attr === 'src' && el.matches('iframe[data-pdf],iframe[data-widget-dialog]'))
+    || (attr === 'src' && el.matches('iframe[data-widget-dialog]'))
     || (attr === 'open' && el.matches('dialog,details'));
 }
 

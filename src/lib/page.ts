@@ -14,16 +14,12 @@ details.lang>summary{list-style:none;cursor:pointer;display:flex;align-items:cen
 .wframe iframe{display:block;width:100%;border:0;min-height:600px}
 .mapbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
 .mapbox iframe{width:100%;height:100%;min-height:260px;border:0}
-.pdfs{width:100%;display:flex;flex-direction:column;gap:40px}.pdfs[hidden]{display:none}[data-menu-links][hidden],[data-pdf-link][hidden]{display:none!important}
-.pdf{display:flex;flex-direction:column;gap:16px;width:100%;max-width:900px;margin:0 auto}
-.pdf iframe{display:block;width:100%;aspect-ratio:210/297}
 [data-day].is-today{font-weight:700}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 dialog::backdrop{background:rgba(0,0,0,.4)}`;
 
 /**
- * Page script: today's hours, click-to-load map, inline menu PDFs, widget resize, mobile booking overlay. No cookies, no trackers.
- * An inline menu PDF replaces its link. Menu PDFs stay link-only on touch devices: iOS reports a PDF viewer but only shows the first page in an iframe.
+ * Page script: today's hours, click-to-load map, widget resize, mobile booking overlay. No cookies, no trackers.
  *
  * apply() is safe to run again: the live preview (preview/) changes the page in place and then sends `tallores:render`.
  * So clicks are handled on the document, and an iframe src is only set when it differs (setting it reloads the iframe).
@@ -36,10 +32,7 @@ iso=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getD
 d.querySelectorAll('[data-today-text]').forEach(function(e){e.textContent=r.length?L.todayOpen+' · '+r.map(function(x){return x[0]+'–'+x[1]}).join(' '+L.and+' '):L.todayClosed});
 d.querySelectorAll('[data-today-until]').forEach(function(e){e.textContent=r.length?L.openUntil+' '+r[r.length-1][1]:L.todayClosed});
 d.querySelectorAll('[data-today-wrap]').forEach(function(e){e.hidden=false});
-d.querySelectorAll('[data-day="'+day+'"]').forEach(function(e){e.classList.add('is-today')});}
-if(navigator.pdfViewerEnabled&&!matchMedia('(pointer:coarse)').matches)d.querySelectorAll('[data-pdfs]').forEach(function(b){b.hidden=false;b.querySelectorAll('iframe[data-pdf]').forEach(function(f){src(f,f.dataset.pdf)});
-d.querySelectorAll('[data-pdf-link]').forEach(function(a){a.hidden=true});
-d.querySelectorAll('[data-menu-links]').forEach(function(l){l.hidden=!l.querySelector('a:not([hidden])')})})}
+d.querySelectorAll('[data-day="'+day+'"]').forEach(function(e){e.classList.add('is-today')});}}
 apply();addEventListener('tallores:render',apply);
 addEventListener('message',function(e){var m=e.data;if(m&&m.type==='tallores:resize'&&m.height>0){d.querySelectorAll('iframe[data-widget]').forEach(function(f){if(e.origin!==new URL(f.src).origin)return;f.style.height=m.height+'px';f.style.minHeight='0'})}});
 d.addEventListener('click',function(e){var b=e.target.closest('[data-map],[data-open-book],[data-close-book]'),dl=d.getElementById('tr-book');if(!b)return;

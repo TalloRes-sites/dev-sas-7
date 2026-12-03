@@ -18,8 +18,7 @@ export interface Ctx {
   hero?: Photo; about?: Photo; gallery: Photo[];
   hasAbout: boolean;
   vouchersUrl: string;
-  /** embed = hosted on this site, so it can be shown inline (an external URL would be a third-party request on load). */
-  menus: { name: string; note: string; url: string; embed: boolean }[];
+  menus: { name: string; note: string; url: string }[];
   hours: { day: number; label: string; text: string; closed: boolean }[];
   closures: string;
   groupLine: string;
@@ -63,7 +62,6 @@ export function buildCtx(r: RestaurantData, c: SiteContent, lang: Lang, today = 
       name: localized(c, m.name, lang),
       note: localized(c, m.description, lang) || `${L.updatedOn} ${dateFmt.format(new Date(m.uploadedAt))}`,
       url: m.url,
-      embed: /^\/(?!\/)/.test(m.url),
     })),
     hours: [0, 1, 2, 3, 4, 5, 6].map((d) => {
       const h = r.hours.find((x) => x.day === d);

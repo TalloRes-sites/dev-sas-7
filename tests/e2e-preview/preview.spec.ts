@@ -19,7 +19,6 @@ async function watch(page: Page) {
     seen.widgetLoads++;
     return r.fulfill({ contentType: 'text/html', body: 'widget' });
   });
-  await page.route(/\.pdf$/, (r) => r.fulfill({ contentType: 'text/html', body: '' }));
   return seen;
 }
 
@@ -183,25 +182,13 @@ test.describe('in the app', () => {
     expect(await waitFor(page, 'rendered', 3)).toMatchObject({ lang: 'en' });
   });
 
-  test('today, PDFs, map and booking dialog still work after several edits', async ({ page }) => {
-    await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'pdfViewerEnabled', { get: () => true }));
+  test('today, map and booking dialog still work after several edits', async ({ page }) => {
     const { seen, frame } = await openApp(page);
-    const pdf = frame.locator('iframe[data-pdf]').first();
-    const pdfLoads: string[] = [];
-    await pdf.scrollIntoViewIfNeeded();
-    await expect(pdf).toHaveAttribute('src', /menu-m1\.pdf/);
-    page.on('request', (r) => { if (r.url().includes('menu-m1.pdf')) pdfLoads.push(r.url()); });
-    await page.waitForTimeout(300);
-    pdfLoads.length = 0;
-
     for (let i = 1; i <= 3; i++) {
       await send(page, await tagline(page, `Versie ${i}`));
       await waitFor(page, 'rendered', i);
     }
     await expect(frame.locator('[data-day].is-today')).toHaveCount(1);
-    await expect(frame.locator('[data-pdfs]')).toBeVisible();
-    for (const link of await frame.locator('[data-pdf-link]').all()) await expect(link).toBeHidden();
-    expect(pdfLoads).toEqual([]);
 
     await frame.locator('button[data-map]').click();
     await expect(frame.locator('.mapbox iframe')).toHaveCount(1);
